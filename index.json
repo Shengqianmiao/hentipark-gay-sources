@@ -91,6 +91,66 @@
       "category": "shortvideo",
       "file": "redgifs.js",
       "description": "短视频热门、搜索与 MP4 播放"
+    },
+    {
+      "key": "porn91",
+      "name": "91视频",
+      "version": "0.0.19",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "porn91.js",
+      "description": "成人视频社区，支持推荐、搜索和原画播放"
+    },
+    {
+      "key": "ixxx",
+      "name": "iXXX",
+      "version": "0.0.22",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "ixxx.js",
+      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放"
+    },
+    {
+      "key": "tubesafari",
+      "name": "TubeSafari",
+      "version": "0.0.13",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "tubesafari.js",
+      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放"
+    },
+    {
+      "key": "rouvideo",
+      "name": "肉视频",
+      "version": "0.0.5",
+      "minAppVersion": "0.9.2",
+      "type": "video",
+      "category": "adult",
+      "file": "rouvideo.js",
+      "description": "成人视频库，支持分类、搜索与原生 HLS 播放"
+    },
+    {
+      "key": "tikporn",
+      "name": "Tik.porn",
+      "version": "0.0.12",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "shortvideo",
+      "file": "tikporn.js",
+      "description": "竖屏短视频推荐，支持连续播放和搜索"
+    },
+    {
+      "key": "fyptt",
+      "name": "Fyptt",
+      "version": "0.0.9",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "shortvideo",
+      "file": "fyptt.js",
+      "description": "竖屏短视频，支持连续播放和搜索"
     }
   ]
 }
