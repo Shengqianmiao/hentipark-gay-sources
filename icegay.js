@@ -22,7 +22,7 @@ Park.register({
     const out=[],seen=new Set();
     for(const a of doc.querySelectorAll('a[href*="/movies/"]')) {
       const href=this.safeUrl(a.getAttribute('href')||'');
-      const m=href&&/\/movies\/(\d+)\//.exec(new URL(href).pathname);
+      const m=href&&/^\/movies\/(\d+\/[A-Za-z0-9_-]+)/.exec(new URL(href).pathname);
       const title=Park.html.text(a);
       if(!m||!title||seen.has(m[1])) continue;
       let node=a;
@@ -56,7 +56,7 @@ Park.register({
     return this.listing(this.BASE+'/search?search='+encodeURIComponent(q),req);
   },
   async detail(id) {
-    if(!/^\d{1,20}$/.test(String(id))) throw Park.error('NOT_FOUND','视频编号无效');
+    if(!/^\d{1,20}\/[A-Za-z0-9_-]+$/.test(String(id))) throw Park.error('NOT_FOUND','视频编号无效');
     const url=this.BASE+'/movies/'+id;
     const {doc}=await this.page(url);
     const title=Park.html.text(doc.querySelector('h1'))||Park.html.text(doc.querySelector('meta[property="og:title"]')?.getAttribute('content'));
