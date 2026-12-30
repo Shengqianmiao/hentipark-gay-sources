@@ -171,6 +171,16 @@
       "category": "adult",
       "file": "icegay.js",
       "description": "男性向公开视频目录，支持热门、最新、搜索和网页播放"
+    },
+    {
+      "key": "justthegays",
+      "name": "JustTheGays",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "justthegays.js",
+      "description": "男性向公开视频目录，支持最新列表、详情和原站网页播放"
     }
   ]
 }
