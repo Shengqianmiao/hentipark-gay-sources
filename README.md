@@ -1,10 +1,8 @@
-# HentaiPark Gay 男性向视频源
+# HentaiPark Gay 男性向免费视频源
 
-面向 HentaiPark 的第三方站点源集合，优先整理可免费浏览的公开视频站点，并以男性同性向（Gay）内容检索为使用目标。
+面向 HentaiPark 的第三方视频源集合。目标是整理可免费浏览的视频平台，并优先方便用户查找 Gay / 男性向内容。
 
-## 导入订阅源
-
-在 HentaiPark 的站点源管理中添加以下索引地址：
+## 订阅地址
 
 ```
 https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index.json
@@ -12,38 +10,35 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 
 ## 当前收录
 
-### 综合免费视频站（可用 Gay 关键词筛选）
-| 站点 | 插件版本 | 说明 |
-|---|---:|---|
-| Pornhub | 0.0.19 | 搜索和多清晰度播放 |
-| XVideos | 0.0.15 | 排行、搜索和高清播放 |
-| xHamster | 0.0.5 | 推荐、搜索和多清晰度播放 |
-| SpankBang | 0.0.17 | 推荐、搜索与多清晰度 MP4；可能需要站点验证 |
-| Eporner | 0.0.14 | 视频目录、搜索与多清晰度 MP4 |
-| Thumbzilla | 0.0.13 | 热门、搜索和多清晰度 MP4 |
+本仓库收录上游 HentaiPark 插件，并不代表每个平台都是 Gay 专站，也不保证每个地区、每条视频都可播放。综合平台请使用站内 `gay`、`gay men`、`male` 等关键词，并优先选择原站 Gay 标签。
 
-### 标签 / 分类可筛选的补充来源
-| 站点 | 插件版本 | 适用方式与限制 |
-|---|---:|---|
-| Rule34Video | 0.0.15 | 动画与游戏角色视频；使用站内 Gay 标签或关键词筛选 |
-| Iwara | 0.0.9 | 创作者动画视频；内容混合，支持搜索与内容分级，部分功能需登录或网页验证 |
-| RedGifs | 0.0.8 | 短视频与标签目录；可尝试 Gay 标签，内容由站点标签决定 |
+### 综合视频平台
+- Pornhub
+- XVideos
+- xHamster
+- SpankBang
+- Eporner
+- Thumbzilla
+- 91视频
+- iXXX
+- TubeSafari
+- 肉视频
 
-## 关于 Gay 内容筛选
+### 短视频与创作者视频
+- Rule34Video（动画/角色短片，标签混合）
+- Iwara（创作者动画视频，部分功能可能需要登录或网页验证）
+- RedGifs（短视频标签目录）
+- Tik.porn（短视频）
+- Fyptt（短视频）
 
-本仓库目前收录的是「男性向检索集合」，并非所有站点都是 Gay 专站。综合站点请搜索 `gay`、`gay men`、`male` 等关键词；支持标签目录的站点优先选择站内对应标签。搜索结果由第三方站点决定，可能受地区、账号、年龄验证和站点改版影响。
+## 使用限制与准确性说明
 
-当前上游目录没有提供足够多、且已验证可直接播放的 Gay 专属视频解析插件，因此不会把未经验证的网站硬塞进订阅源。后续只在确认免费入口、男性向内容和解析可用性后增加新站。
-
-## 兼容性与维护
-
-- 当前索引遵循 HentaiPark `apiVersion: 2` 的源清单格式。
-- 插件文件来自上游项目的公开源文件，保留原有站点解析逻辑。
-- 上游 Android 全站点测试报告曾记录 Rule34Video、Iwara、RedGifs 的清单、搜索和媒体流程通过；这只是上游特定版本、特定测试环境的抽样，不代表当前每个地区都能访问或每条视频都能播放。
-- 若站点改版导致插件失效，请提交 Issue，注明站点、错误信息和 HentaiPark 版本。
+- 站点分类、搜索结果和可播放性由第三方网站控制，可能随地区、年龄验证、账号要求和站点改版变化。
+- 上游插件通过不等于当前所有视频都能播放；本仓库不会把未测试的站点描述为保证可用。
+- 部分站点内容并非男性向，需自行选择 Gay 分类或关键词。
+- 只应访问合法发布、由成年人自愿制作的内容，并遵守所在地法律、站点年龄验证和服务条款。
+- 本仓库不托管视频内容，也不提供绕过付费、登录、地区限制或年龄验证的方法。
 
 ## 上游与许可证
 
-插件源代码来自 [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park)，遵循上游仓库的 GNU Affero General Public License v3.0（AGPL-3.0）。本仓库保留上游插件代码及其许可声明；请查看 [LICENSE](./LICENSE)。
-
-本项目仅提供站点源索引与整理，不托管视频内容。请仅访问合法发布、由成年人自愿制作的内容，并遵守所在地法律、年龄验证要求及各站点服务条款。
+插件源代码来自 [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park)。上游许可证为 AGPL-3.0，详见 [LICENSE](./LICENSE)。插件文件保留上游实现和许可要求。
