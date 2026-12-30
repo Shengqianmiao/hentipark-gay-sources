@@ -22,7 +22,7 @@ Park.register({
     const out=[], seen=new Set();
     for (const a of doc.querySelectorAll('a[href*="/video/"]')) {
       const href=this.safeUrl(a.getAttribute('href')||'');
-      const m=href && /\/video\/(\d+)\//.exec(new URL(href).pathname);
+      const m=href && /^\/video\/(\d+\/[A-Za-z0-9_-]+)/.exec(new URL(href).pathname);
       const title=Park.html.text(a);
       if(!m||!title||seen.has(m[1])) continue;
       let node=a;
@@ -56,14 +56,14 @@ Park.register({
     return this.listing(this.BASE+'/search?'+p.toString(),req);
   },
   async detail(id) {
-    if(!/^\d{1,20}$/.test(String(id))) throw Park.error('NOT_FOUND','视频编号无效');
+    if(!/^\d{1,20}\/[A-Za-z0-9_-]+$/.test(String(id))) throw Park.error('NOT_FOUND','视频编号无效');
     const url=this.BASE+'/video/'+id;
     const {doc,html}=await this.page(url);
     const title=Park.html.text(doc.querySelector('h1'))||Park.html.text(doc.querySelector('meta[property="og:title"]')?.getAttribute('content'));
     const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
     const player=/playvideo\.php\?vkey=([a-zA-Z0-9-]+)/.exec(html);
     if(!title) throw Park.error('PARSE','视频详情解析失败');
-    return {id:String(id),title,url,cover:this.safeUrl(image)||undefined,description:Park.html.text(doc.querySelector('.description,.video-description'))||'',authors:[],chapters:null,singleChapterId:'_',_player:player?player[0]:null};
+    return {id:String(id),title,url,cover:this.safeUrl(image)||undefined,description:Park.html.text(doc.querySelector('.description,.video-description'))||'',authors:[],chapters:null,singleChapterId:'_'};
   },
   async webVideo(id) {
     const d=await this.detail(id);
