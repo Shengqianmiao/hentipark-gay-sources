@@ -1,0 +1,66 @@
+{
+  "name": "HentaiPark Gay 男性向视频源（免费站点集合）",
+  "apiVersion": 2,
+  "sources": [
+    {
+      "key": "pornhub",
+      "name": "Pornhub",
+      "version": "0.0.19",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "pornhub.js",
+      "description": "综合成人视频，支持推荐、搜索和多清晰度播放"
+    },
+    {
+      "key": "xvideos",
+      "name": "XVideos",
+      "version": "0.0.15",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "xvideos.js",
+      "description": "综合成人视频，支持排行、搜索和高清播放"
+    },
+    {
+      "key": "xhamster",
+      "name": "xHamster",
+      "version": "0.0.5",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "xhamster.js",
+      "description": "综合成人视频，支持推荐、搜索和多清晰度播放"
+    },
+    {
+      "key": "spankbang",
+      "name": "SpankBang",
+      "version": "0.0.17",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "spankbang.js",
+      "description": "综合成人视频，支持推荐、搜索与多清晰度 MP4；可能需要站点验证"
+    },
+    {
+      "key": "eporner",
+      "name": "Eporner",
+      "version": "0.0.14",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "eporner.js",
+      "description": "成人视频目录、搜索与多清晰度 MP4"
+    },
+    {
+      "key": "thumbzilla",
+      "name": "Thumbzilla",
+      "version": "0.0.13",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "thumbzilla.js",
+      "description": "成人视频热门、搜索和多清晰度 MP4 播放"
+    }
+  ]
+}
