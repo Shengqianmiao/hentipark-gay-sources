@@ -191,6 +191,16 @@
       "category": "adult",
       "file": "gayforfans.js",
       "description": "男性向免费视频目录，支持最新/热门/趋势、搜索、详情与原站网页播放"
+    },
+    {
+      "key": "boyfriendtv",
+      "name": "BoyFriendTV",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "boyfriendtv.js",
+      "description": "男性向公开视频目录，访客可访问影片、详情与原站网页播放"
     }
   ]
 }
