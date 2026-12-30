@@ -37,3 +37,5 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 插件源代码来自 [twobirdsfly/Hentai-Park](https://github.com/twobirdsfly/Hentai-Park)。上游许可证为 AGPL-3.0，详见 [LICENSE](./LICENSE)。本仓库不托管第三方视频内容，也不提供绕过付费、登录、地区限制或年龄验证的方法。
 
 仅限成年人使用。请只访问由成年人自愿制作并合法发布的内容。
+
+- **hit.rehyzsazd.cc**（`hit-rehyzsazd.js`）：临时通用网页适配，页面结构尚未核实；搜索未启用，是否能列出视频取决于原站链接结构。
