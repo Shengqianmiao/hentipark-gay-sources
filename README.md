@@ -22,11 +22,12 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 
 ## Gay 专用视频源
 
-已新增三个独立的男性向视频源（与上面的15个综合/短视频源分开）：
+已新增四个独立的男性向视频源（与上面的15个综合/短视频源分开）：
 
 - **GayForIt**（`gayforit.js`）：原站公开页面可见免费影片目录、最新列表、搜索入口和影片详情；详情页可能提示 HD 画质需 Premium，插件使用原站网页播放器，不伪造 MP4 直链。
 - **IceGay**（`icegay.js`）：男性向视频目录，插件使用原站网页播放，不伪造媒体直链。
 - **JustTheGays**（`justthegays.js`）：已依据原站最新列表与视频详情页结构实现目录、详情和 `/embed/` 网页播放；不提取媒体直链。
+- **GayForFans**（`gayforfans.js`）：已依据原站 Latest/Popular/Trending 列表与 `/video/<slug>` 详情页实现列表、搜索、详情和原站网页播放；跳过页面可识别的锁定/会员内容。
 
 目前三个插件已登记在 `index.json`。其他候选站仍需确认页面结构、免费范围与播放方式后才能加入，不能用空壳文件冒充可用源。中国大陆网络可访问性尚未验证，不作保证。
 
