@@ -151,6 +151,26 @@
       "category": "shortvideo",
       "file": "fyptt.js",
       "description": "竖屏短视频，支持连续播放和搜索"
+    },
+    {
+      "key": "gayforit",
+      "name": "GayForIt",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "gayforit.js",
+      "description": "男性向公开视频目录，支持最新、搜索和网页播放"
+    },
+    {
+      "key": "icegay",
+      "name": "IceGay",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "icegay.js",
+      "description": "男性向公开视频目录，支持热门、最新、搜索和网页播放"
     }
   ]
 }
