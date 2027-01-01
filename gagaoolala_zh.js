@@ -2,10 +2,10 @@
 Park.register({
   key: 'gagaoolala_zh',
   name: 'GagaOOLala BL短剧（华语频道）',
-  version: '0.1.0',
+  version: '0.1.1',
   minAppVersion: '0.13.6',
   type: 'video',
-  category: 'shortvideo',
+  category: 'recording',
   color: '#D95B9B',
   description: 'GagaOOLala 华语官方频道的男同/BL 影集、短剧与公开片段；仅读取公开上传，会员专属内容不收录',
   language: 'zh',
