@@ -1,5 +1,5 @@
 Park.register({
-  key: 'icegay', name: 'IceGay', version: '0.1.2', minAppVersion: '0.13.6',
+  key: 'icegay', name: 'IceGay', version: '0.1.3', minAppVersion: '0.13.6',
   type: 'video', category: 'adult', color: '#36A7D6',
   description: '男性向公开视频目录；网页播放，按原站访问权限提供内容',
   homepage: 'https://www.icegay.tv', domains: ['icegay.tv'], language: 'en',
@@ -34,7 +34,7 @@ Park.register({
       let node=a;
       for(let i=0;i<4&&node.parentElement;i++) node=node.parentElement;
       const img=node.querySelector('img');
-      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
+      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
       const cover=this.imageUrl(raw||'');
       seen.add(m[1]);
       out.push({id:m[1],title,cover:cover||'',coverAspect:16/9});
