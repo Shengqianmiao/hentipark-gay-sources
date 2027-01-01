@@ -9,7 +9,7 @@ Park.register({
     "ru": {"标清": "Стандартное качество", "综合成人视频，支持排行、搜索和高清播放": "Видео для взрослых с рейтингами, поиском и высоким качеством", "高清": "Высокое качество"},
     "ar": {"标清": "جودة قياسية", "综合成人视频，支持排行、搜索和高清播放": "فيديوهات للبالغين مع تصنيفات وبحث وتشغيل بجودة عالية", "高清": "جودة عالية"},
   },
-  key: 'xvideos', name: 'XVideos', version: '0.0.16', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#E31B23',
+  key: 'xvideos', name: 'XVideos', version: '0.0.17', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#E31B23',
   description: '综合成人视频，支持排行、搜索和高清播放', homepage: 'https://www.xvideos.com', domains: ['xvideos.com'], language: 'en',
   network: {mode: 'native', vpnHint: true}, imageHeaders: {Referer: 'https://www.xvideos.com/'},
   media: {mode: 'native', scope: 'session', origin: 'https://www.xvideos.com'},
@@ -52,13 +52,14 @@ Park.register({
     const items = [], seen = new Set();
     for (const c of doc.querySelectorAll('div.thumb-block')) {
       const a = c.querySelector('.title a[href]') || c.querySelector('a[href^="/video."]'), img = c.querySelector('img');
-      const href = a && a.getAttribute('href'), title = Park.html.text(a), cover = img && (img.getAttribute('data-src') || img.getAttribute('src'));
-      if (!href || !title || !/^https:\/\//.test(cover || '')) continue;
+      const href = a && a.getAttribute('href'), title = Park.html.text(a);
+      const cover = img && (img.getAttribute('data-src') || img.getAttribute('data-original') || img.getAttribute('data-lazy-src') || img.getAttribute('data-image') || img.getAttribute('src'));
+      if (!href || !title) continue;
       let id;
       try { const u = new URL(href, this.BASE); if (!this.siteUrl(u)) continue; id = this.validId(u.pathname.slice(1)); } catch (_) { continue; }
       const encoded = /^video\.([^/]+)/.exec(id)[1];
       if (seen.has(encoded)) continue;
-      seen.add(encoded); items.push({id, title, cover: cover || '', coverAspect: 16/9, duration: Park.html.text(c.querySelector('.duration')),
+      seen.add(encoded); items.push({id, title, cover: this.imageUrl(cover || ''), coverAspect: 16/9, duration: Park.html.text(c.querySelector('.duration')),
         views: Park.utils.parseCount(Park.html.text(c.querySelector('.views-count'))), uploader: Park.html.text(c.querySelector('.name'))});
     }
     return items;
