@@ -5,7 +5,7 @@
 | 网站 | 规则文件 | 当前状态 | 说明 |
 |---|---|---|---|
 | GayFuckPorn | `gayfuckporn.js` | 已加入索引，待 HentaiPark 实机测试 | 已按主页视频卡片与 `/<slug>/<id>.html` 详情结构实现热门/最新、搜索、详情和原站网页播放。列表与详情标题过滤 teen、young、boy、school、student、college、frat、son 等明显年龄/学生身份歧义词。仍需人工判断标题无法证明演员年龄，原站可能含广告和跳转。 |
-| XNXX（Gay 分类） | `xnxx_gay.js` | 已加入索引，待 HentaiPark 实机测试 | 按 XNXX 常见 `/video-<id>/<slug>/` 视频路径和 `.mozaique` 视频卡片结构实现 Gay 分类、搜索、详情和原站网页播放。当前自动页面检查无法打开 Gay 分类页，因此分页、搜索路径和选择器仍需客户端实测。标题过滤年龄/学生身份歧义词。 |
+| XNXX（Gay 分类） | `xnxx_gay.js` | 已加入索引，待 HentaiPark 实机测试 | 按 XNXX `/video-<id>/<slug>/` 路径实现 Gay 分类、搜索、详情和原站网页播放；0.1.6 已扩展 `.mozaique`、`.video-listing`、`.thumb-block` 等卡片识别及标题提取。当前自动页面检查无法读取 Gay 分类页，修复仍需客户端实测。标题过滤年龄/学生身份歧义词。 |
 | Gay Male Tube | — | 暂不发布规则 | 页面主要是第三方站点聚合链接，视频卡片跳转到 `/out/` 跟踪重定向，再跳至外部站点；外部域名、播放权限和免费状态不统一。没有可靠的统一播放域名白名单，做成可用规则会误导用户。 |
 | GayBoysTube | — | 暂不发布规则 | 当前域名会重定向到 GayPornTube（`gayporntube.com`），但本次无法读取目标站页面，无法验证视频列表、详情路径或播放域名。不能仅凭域名跳转猜写解析器。 |
 
