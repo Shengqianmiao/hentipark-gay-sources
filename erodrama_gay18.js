@@ -1,9 +1,9 @@
 /* Erodrama Gay：官方 18+ 男男 AI 短剧目录；免费公开剧集，原站网页播放。 */
 Park.register({
-  key:'erodrama_gay18', name:'Erodrama 18+ Gay短剧', version:'0.1.2', minAppVersion:'0.13.6',
+  key:'erodrama_gay18', name:'Erodrama 18+ Gay短剧', version:'0.1.3', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#A64D79',
   description:'官方 Gay/BL 成人短剧专区；站方声明所有角色均为成年人，公开剧集免费，原站网页播放',
-  language:'en', homepage:'https://erodrama.com/en/gay/', domains:['erodrama.com','www.erodrama.com'],
+  language:'en', homepage:'https://erodrama.com/en/gay/', domains:['erodrama.com','www.erodrama.com'], imageHeaders: {Referer: 'https://erodrama.com/'},
   network:{mode:'auto'}, 
   defaultFeed:'latest', feeds:[{key:'latest',label:'最新18+男同短剧'}],
   BASE:'https://erodrama.com',
@@ -36,7 +36,7 @@ Park.register({
       let node=a;
       for(let i=0;i<5&&node.parentElement;i++) node=node.parentElement;
       const img=node.querySelector('img');
-      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
+      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
       const cover=this.imageUrl(raw||'');
       seen.add(href);
       out.push({id:href,title,url:href,cover:cover||'',coverAspect:16/9});
