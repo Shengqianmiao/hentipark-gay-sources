@@ -1,5 +1,5 @@
 Park.register({
-  key:'boyfriendtv',name:'BoyFriendTV',version:'0.1.3',minAppVersion:'0.13.6',
+  key:'boyfriendtv',name:'BoyFriendTV',version:'0.1.4',minAppVersion:'0.13.6',
   type:'video',category:'adult',color:'#4D83C6',
   description:'男性向公开视频目录；仅原站允许访客访问的影片，原站网页播放',
   homepage:'https://www.boyfriendtv.com',domains:['boyfriendtv.com'], imageHeaders: {Referer: 'https://www.boyfriendtv.com/'}, imageHeaders: {Referer: 'https://www.boyfriendtv.com/'},
