@@ -251,6 +251,36 @@
       "category": "shortvideo",
       "file": "chinese_gay_creators.js",
       "description": "华语同志创作者、夫夫日常、BL短片与中国LGBT微纪录；公开公开视频可免费观看，时长和广告以原站为准"
+    },
+    {
+      "key": "gayerdar",
+      "name": "Gayerdar 男同成人视频",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "gayerdar.js",
+      "description": "18+ 男同性恋成人视频与短剧目录；部分单集免费，其余 Coin/VIP/SVIP 付费，播放回原站"
+    },
+    {
+      "key": "juicy_asia_gv",
+      "name": "JUICY ASIA GV",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "juicy_asia_gv.js",
+      "description": "台湾华语男同成人影音平台；官网可见预告/片段，完整影片可能付费"
+    },
+    {
+      "key": "gbot_taiwan",
+      "name": "G-BOT TAIWAN GV目录",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "gbot_taiwan.js",
+      "description": "日本/台湾 GV 成人作品目录；商品以付费购买为主，部分页面提供免费预览"
     }
   ]
 }
