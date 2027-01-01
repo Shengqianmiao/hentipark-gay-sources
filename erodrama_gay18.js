@@ -12,6 +12,12 @@ Park.register({
     return u&&u.protocol==='https:'&&['erodrama.com','www.erodrama.com'].includes(u.hostname)&&
       /^\/en\/(?:gay|drama)\//.test(u.pathname)&&!u.username&&!u.password&&!u.hash?u.href:'';
   },
+  imageUrl(value) {
+    let u;
+    try { u = new URL(String(value || ''), this.BASE); } catch (_) { return ''; }
+    if (u.protocol !== 'https:') return '';
+    return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '';
+  },
   async page(url){
     const r=await this.http.get(url,{timeout:30000});
     if(!r.ok) throw Park.error('HTTP','Erodrama 页面请求失败',{status:r.status});
@@ -31,7 +37,7 @@ Park.register({
       for(let i=0;i<5&&node.parentElement;i++) node=node.parentElement;
       const img=node.querySelector('img');
       const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
-      const cover=Park.url.parse(raw||'',this.BASE);
+      const cover=this.imageUrl(raw||'');
       seen.add(href);
       out.push({id:href,title,url:href,cover:cover&&/^https:$/.test(cover.protocol)?cover.href:undefined,coverAspect:16/9});
     }
@@ -53,7 +59,7 @@ Park.register({
     const title=Park.html.text(doc.querySelector('h1'))||Park.html.text(doc.querySelector('meta[property="og:title"]')?.getAttribute('content'));
     if(!title) throw Park.error('PARSE','无法识别短剧标题');
     const coverRaw=doc.querySelector('meta[property="og:image"]')?.getAttribute('content')||'';
-    const cover=Park.url.parse(coverRaw,this.BASE);
+    const cover=this.imageUrl(coverRaw);
     const episodes=[];
     for(const a of doc.querySelectorAll('a[href]')){
       const href=this.safeUrl(a.getAttribute('href')||'');
@@ -62,7 +68,7 @@ Park.register({
       if(label) episodes.push({id:href,title:label,url:href});
     }
     const summary=Park.html.text(doc.querySelector('.synopsis,.description,[class*="synopsis"]'));
-    return {id:url,title,url,cover:cover&&cover.protocol==='https:'?cover.href:undefined,description:summary||'',subtitle:'站方标注18+；公开剧集免费，字幕情况以原站为准',chapters:episodes.length?episodes:null,singleChapterId:'_'};
+    return {id:url,title,url,cover:cover||'',description:summary||'',subtitle:'站方标注18+；公开剧集免费，字幕情况以原站为准',chapters:episodes.length?episodes:null,singleChapterId:'_'};
   },
   async webVideo(id){
     const d=await this.detail(id);
