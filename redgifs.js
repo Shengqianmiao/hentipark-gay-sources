@@ -3,7 +3,7 @@ Park.register({
   i18n: {
     "zh-Hant": {"短视频热门、搜索与 MP4 播放": "短影片熱門、搜尋與 MP4 播放"}, ja: {"短视频热门、搜索与 MP4 播放": "ショート動画の人気・検索・MP4再生"}, ko: {"短视频热门、搜索与 MP4 播放": "짧은 동영상 인기, 검색 및 MP4 재생"}, en: {"短视频热门、搜索与 MP4 播放": "Trending short videos, search and MP4 playback"}, es: {"短视频热门、搜索与 MP4 播放": "Vídeos cortos populares, búsqueda y reproducción MP4"}, ru: {"短视频热门、搜索与 MP4 播放": "Популярные короткие видео, поиск и воспроизведение MP4"}, ar: {"短视频热门、搜索与 MP4 播放": "مقاطع قصيرة رائجة مع البحث وتشغيل MP4"},
   },
-  key: 'redgifs', name: 'RedGifs', version: '0.0.8', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo', language: 'en',
+  key: 'redgifs', name: 'RedGifs', version: '0.0.9', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo', language: 'en',
   color: '#e52d27', homepage: 'https://www.redgifs.com/', description: '短视频热门、搜索与 MP4 播放',
   domains: ['redgifs.com'], network: {mode: 'native', vpnHint: true}, media: {mode: 'native', scope: 'session', origin: 'https://www.redgifs.com'},
   imageNetwork: {mode: 'browser', origin: 'https://www.redgifs.com', domains: ['redgifs.com']},
@@ -55,7 +55,7 @@ Park.register({
     if (!/^[A-Za-z0-9]{4,64}$/.test(id)) throw Park.error('NOT_FOUND', '短视频编号无效');
     return id;
   },
-  item(g) { const id = String(g?.id || ''); const title = String(g?.title || g?.name || id).trim(); const cover = String(g?.urls?.thumbnail || g?.urls?.sd || ''); if (!/^[A-Za-z0-9]{4,64}$/.test(id) || !title || !/^https:\/\//i.test(cover)) return null; return {id, title, cover, coverAspect: Number(g.width) && Number(g.height) ? Number(g.width) / Number(g.height) : 1, duration: Number(g.duration) || 0, url: 'https://www.redgifs.com/watch/' + id}; },
+  item(g) { const id = String(g?.id || ''); const title = String(g?.title || g?.name || id).trim(); const cover = String(g?.urls?.thumbnail || g?.urls?.sd || ''); if (!/^[A-Za-z0-9]{4,64}$/.test(id) || !title) return null; return {id, title, cover: /^https:\/\//i.test(cover) ? cover : '', coverAspect: Number(g.width) && Number(g.height) ? Number(g.width) / Number(g.height) : 1, duration: Number(g.duration) || 0, url: 'https://www.redgifs.com/watch/' + id}; },
   async listing(req = {}, keyword) {
     const page = Math.max(1, Number(req.page) || 1), order = String(req.options?.sort || 'trending');
     if (!['trending', 'latest'].includes(order)) throw Park.error('CONFIG', '筛选参数无效');
