@@ -14,7 +14,7 @@ Park.register({
   async page(url){
     const r=await this.http.get(url,{timeout:30000});
     if(!r.ok) throw Park.error('HTTP','G-BOT 页面请求失败',{status:r.status});
-    return {doc:Park.html.parse(r.body),url:Park.url.response(this,r,url).href};
+    const finalUrl=Park.url.response(this,r,url);\n    if(!this.safeUrl(finalUrl.href)) throw Park.error('BLOCKED','G-BOT 页面跳转到非预期地址');\n    return {doc:Park.html.parse(r.body),url:finalUrl.href};
   },
   cards(doc){
     const out=[],seen=new Set();
@@ -47,6 +47,6 @@ Park.register({
   },
   async webVideo(id){
     const d=await this.detail(id);
-    return {url:d.url,navigationDomains:['gbot.tw'],frameDomains:['gbot.tw']};
+    return {url:d.url,navigationDomains:['gbot.tw','www.pubu.com.tw'],frameDomains:['gbot.tw','www.pubu.com.tw']};
   }
 });
