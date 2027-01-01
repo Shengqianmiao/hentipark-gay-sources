@@ -241,6 +241,16 @@
       "category": "shortvideo",
       "file": "xiaolan_gay_shorts.js",
       "description": "小蓝视频公开频道短片与BL/同志主题内容；公开视频免费，广告及地区限制以原站为准"
+    },
+    {
+      "key": "chinese_gay_creators",
+      "name": "华语同志短片与夫夫日常",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "shortvideo",
+      "file": "chinese_gay_creators.js",
+      "description": "华语同志创作者、夫夫日常、BL短片与中国LGBT微纪录；公开公开视频可免费观看，时长和广告以原站为准"
     }
   ]
 }
