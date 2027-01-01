@@ -2,10 +2,10 @@
 Park.register({
   key: 'memindy_bl',
   name: 'MeMindY 泰国BL短剧',
-  version: '0.1.0',
+  version: '0.1.1',
   minAppVersion: '0.13.6',
   type: 'video',
-  category: 'shortvideo',
+  category: 'recording',
   color: '#B36B9A',
   description: '泰国 MeMindY 官方男男 BL 系列与公开剧集；按已知BL作品关键词筛选，原站网页播放',
   language: 'th',
