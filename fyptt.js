@@ -9,7 +9,7 @@ Park.register({
     "ru": {"竖屏短视频，支持连续播放和搜索": "Вертикальные видео с непрерывным просмотром и поиском"},
     "ar": {"竖屏短视频，支持连续播放和搜索": "مقاطع عمودية تدعم التشغيل المتواصل والبحث"},
   },
-  key: 'fyptt', name: 'Fyptt', version: '0.0.9', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
+  key: 'fyptt', name: 'Fyptt', version: '0.0.10', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
   color: '#F34468', description: '竖屏短视频，支持连续播放和搜索', language: 'en',
   homepage: 'https://fyptt.to/', domains: ['fyptt.to'], network: {mode: 'native', vpnHint: true},
   imageHeaders: {Referer: 'https://fyptt.to/'},
@@ -98,8 +98,8 @@ Park.register({
     const {doc, url} = await this.detailDocument(id);
     const title = Park.html.text(doc.querySelector('h1.fl-post-title, h1.entry-title')) || doc.querySelector('meta[property="og:title"]')?.getAttribute('content');
     const cover = doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
-    if (!title || !cover) throw Park.error('PARSE', '短视频数据解析失败');
-    return {id, title, cover, coverAspect: 9/16, url, tags: [], chapters: null};
+    if (!title) throw Park.error('PARSE', '短视频数据解析失败');
+    return {id, title, cover: cover || '', coverAspect: 9/16, url, tags: [], chapters: null};
   },
   mediaUrl(value) {
     try {
