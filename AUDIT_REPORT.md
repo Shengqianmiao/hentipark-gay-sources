@@ -2,50 +2,46 @@
 
 复核日期：2027-01-02
 
-## 本轮范围
+## 范围
 
-仓库当前索引包含 26 条非 YouTube 源。每个索引条目对应一个独立 JavaScript 文件；没有把多个网站合并成同一规则。YouTube 频道 / RSS 源已从索引和文件目录移除。
+索引当前包含 26 条独立源，逐一读取了 index.json 与 26 个 JS 文件。没有删除或停用任何订阅源。本轮额外针对“点开后无内容 / 作品已删除 / 空详情 / 空列表”检查了解析器的列表、详情、错误处理和分页逻辑，并对 26 个站点首页做了公开网页探测。
 
-## 静态检查结果
+## 当前可确认的结果
 
-逐一读取索引对应的 26 个 JS 文件，并核对：
+### 结构与代码检查
 
-- `index.json` 可解析为合法 JSON。
-- 每个索引 key 唯一，文件路径唯一。
-- 每个引用的 JS 文件均存在。
-- 每个 JS 文件只有一个 `Park.register(...)`。
-- 脚本注册的 `key`、`version`、`type`、`category` 与索引一致。
-- `type` / `category` 均使用 HentaiPark 官方允许值。
-- 未发现 `media.mode: 'web'` 这类不受支持的媒体模式。
-- 未发现重复的 `imageHeaders` 属性。
-- 未发现 YouTube 域名或 YouTube 频道源残留。
-- 代码中未发现因列表封面为空就直接丢弃作品的条件；缺少封面应回传空字符串，让客户端显示占位样式。
+- index.json 为合法 JSON，26 个条目各自指向独立 JS 文件。
+- 26 个脚本均有唯一 Park.register，注册 key/version 与索引对应。
+- 15 个源声明 videos()；11 个源只声明 webVideo()，不会被误标为原生媒体播放。
+- 已检查主要解析器的 NOT_FOUND / HTTP / PARSE / 空结果分支；但源码静态检查不能证明站点的每个作品 ID 仍然存在。
+- 未对 Android HentaiPark 客户端实际执行 26 站点的列表、详情、封面解码和播放全链路，因此不能把本报告写成实机通过。
 
-## 本轮封面与识别修复
+### 公开网页探测
 
-以下源已更新脚本版本，并同步更新索引版本：
+本轮对索引中 26 个站点首页逐一发起公开网页探测。工具可读取到内容的页面中，部分站点有正常目录/作品信息；另有站点先显示年龄确认页或 JavaScript 提示。部分成人站点被当前网页探测环境拒绝访问，这不等于站点下线。
 
-- **XVideos**：不再因封面 URL 不是绝对 HTTPS 字符串而跳过作品；支持相对封面地址及更多懒加载属性，并统一规范化封面 URL。
-- **91视频**：封面缺失不再导致列表作品被过滤，详情也不再仅因封面为空而解析失败。
-- **肉视频（rou.video）**：API 列表作品不再必须带封面才能显示；网页卡片支持更多懒加载属性，详情无封面时仍保留作品。
-- **RedGifs**：API 返回有效作品但没有缩略图时，仍保留作品记录，封面留空。
-- **Fyptt**：列表允许没有图片元素的作品进入结果，封面可留空；相对图片地址会规范化，避免图片缺失影响条目识别。
-- **iXXX**：列表和详情统一返回规范化后的封面 URL，而不是未经处理的原始属性值。
-- **Pornhub、SpankBang、Thumbzilla、Rule34Video、iXXX、TubeSafari**：扩展封面提取，兼容更多常见懒加载图片属性。
-- **GayForFans、BoyFriendTV、Gayerdar、JUICY ASIA、G-BOT TAIWAN、GayFuckPorn、XNXX Gay**：清理重复的 `imageHeaders` 声明，保留单一正确 Referer 配置。
+明确观察到的访问门槛/限制：
+- Eporner：当前探测环境先显示地区年龄验证页。
+- 91porn、rou.video：先显示年龄确认页。
+- RedGifs：返回需要启用 JavaScript 的提示。
+- Pornhub、XVideos、xHamster、SpankBang、Iwara、BoyFriendTV、XNXX 等站点在当前网页探测环境不可读取；不能据此判定原站或插件一定失效。
 
-## 在线抽查情况
+可读取页面的例子包括 GayForIt、IceGay、JustTheGays、GayForFans、Gayerdar、JUICY ASIA、G-BOT Taiwan、GayFuckPorn、Erodrama、Rule34Video、iXXX、TubeSafari、Thumbzilla、Tik.Porn 与 FYPTT。公开网页能打开不等于对应插件选择器已在 Android QuickJS 环境验证成功。
 
-本轮通过公开网页访问抽查了部分源站首页，确认有些站点当前可以返回目录内容，有些会先显示年龄确认页或要求 JavaScript / 浏览器会话。抽查结果不等于对 26 个源逐个执行了客户端插件请求。
+## 发现的内容质量/空内容风险
 
-## 仍需实机验证的事项
+1. **Gayerdar**：当前首页有大量 Diamond SVIP 系列。抽查一部系列详情，只有第一集标记 Free，其余集标记 Diamond SVIP。当前规则把系列作为单条网页作品返回，没有把每集的免费/付费状态拆成客户端可见的章节。因此用户可能点入后遇到锁定集或误以为整部免费。不能将会员集伪装为免费内容。
+2. **JUICY ASIA GV**：首页同时有“播放 / 影片资讯 / 最新上片”等栏目；当前规则以较宽泛的 URL 路径关键词（video/watch/movie/detail/play/product/film）识别卡片，存在把非影片产品/资讯误收为视频条目的风险。需要针对实际列表页结构收紧选择器。
+3. **G-BOT Taiwan**：站点导航包含短片作品、专辑作品、男体写真和购买通路；当前规则只按 /album/ 收录，站点本身混有写真/商品目录。应进一步区分短片作品与图集/商品，避免把非视频条目显示成可播放视频。
+4. **GayForFans / BoyFriendTV**：规则主动跳过页面明确标记 locked、premium、members only 的条目。这是避免把付费内容误报为免费内容的保护；若某页所有条目都受限，列表会呈现空结果，而不是显示不可用的付费作品。
+5. **年龄确认、地区限制、登录墙、JS 防护和内容删除**都可能让详情请求返回非作品页面。遇到这些页面时应明确报访问限制 / NOT_FOUND / PARSE，而不是把空 HTML 当作正常作品。
 
-**本报告不声称 26 个站点的每张封面都已在 Android 客户端成功解码，也不声称 26 个站点都已通过真实播放测试。** 目前完成的是源码静态检查、封面提取逻辑修复，以及部分站点首页的在线抽查。
+## 本轮暂未直接修改站点解析器的原因
 
-HentaiPark 官方接口指出，封面 CDN 可能更换主机；图片 URL 应按公网 HTTPS 规则验证，不应把图片 CDN 限制为站点主域。即使图片请求返回 HTTP 200，也必须实际解码才能证明封面有效。
+目前通过公开网页探测可以确认部分站点首页可访问、部分页面有访问门槛，但尚未获得每个站点在 HentaiPark 原生 HTTP/QuickJS 下的真实请求响应、用户实际点开的失效作品 ID，以及完整详情 HTML。仅凭首页或网页搜索结果直接改写选择器，容易把有效源修坏，或把登录/付费/删除页误识别为作品。
 
-如果客户端仍有单个源识别失败或封面空白，需要用客户端的实际请求结果进一步确认：是站点改版、HTML 结构变化、图片 CDN、防盗链、年龄确认、网络阻断，还是客户端图片解码问题。不要用虚构图片地址或占位媒体伪装成修复成功。
+下一轮修复应以客户端日志中的 source key、method、作品 ID、HTTP 状态和错误码为依据；对已确认的失效路径修复解析，对确已删除的单条作品返回 NOT_FOUND；保留所有源，不因单条作品失效而从 index.json 删除站点。
 
 ## 官方协议
 
-插件行为以 [HentaiPark 官方 SOURCE_API](https://github.com/twobirdsfly/Hentai-Park/blob/main/docs/SOURCE_API.md) 为准。尤其是列表作品字段、图片 URL 校验、`imageHeaders`、`imageNetwork` 与 `media` 权限。
+插件行为以 [HentaiPark 官方 SOURCE_API](https://github.com/twobirdsfly/Hentai-Park/blob/main/docs/SOURCE_API.md) 为准。官方文档要求区分空匹配与解析失败；真实作品必须有有效的作品字段，真实媒体接口才可声明 videos()。
