@@ -9,7 +9,7 @@ Park.register({
     "ru": {"标清": "Стандартное качество", "综合成人视频，支持排行、搜索和高清播放": "Видео для взрослых с рейтингами, поиском и высоким качеством", "高清": "Высокое качество"},
     "ar": {"标清": "جودة قياسية", "综合成人视频，支持排行、搜索和高清播放": "فيديوهات للبالغين مع تصنيفات وبحث وتشغيل بجودة عالية", "高清": "جودة عالية"},
   },
-  key: 'xvideos', name: 'XVideos', version: '0.0.15', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#E31B23',
+  key: 'xvideos', name: 'XVideos', version: '0.0.16', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#E31B23',
   description: '综合成人视频，支持排行、搜索和高清播放', homepage: 'https://www.xvideos.com', domains: ['xvideos.com'], language: 'en',
   network: {mode: 'native', vpnHint: true}, imageHeaders: {Referer: 'https://www.xvideos.com/'},
   media: {mode: 'native', scope: 'session', origin: 'https://www.xvideos.com'},
@@ -23,6 +23,11 @@ Park.register({
     {key: 'tag', label: '标签', type: 'select', default: '', dynamic: true, dependsOn: ['tagGroup', 'tagRange'], values: []},
   ]}],
   searchHint: '搜索作品名或标签', BASE: 'https://www.xvideos.com',
+  imageUrl(value) {
+    let u; try { u = new URL(String(value || ''), this.BASE); } catch (_) { return ''; }
+    if (u.protocol !== 'https:') return '';
+    return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '';
+  },
   siteUrl(value) { return !!Park.url.site(this, value); },
   validId(id) {
     const value = String(id);
@@ -53,7 +58,7 @@ Park.register({
       try { const u = new URL(href, this.BASE); if (!this.siteUrl(u)) continue; id = this.validId(u.pathname.slice(1)); } catch (_) { continue; }
       const encoded = /^video\.([^/]+)/.exec(id)[1];
       if (seen.has(encoded)) continue;
-      seen.add(encoded); items.push({id, title, cover, coverAspect: 16/9, duration: Park.html.text(c.querySelector('.duration')),
+      seen.add(encoded); items.push({id, title, cover: cover || '', coverAspect: 16/9, duration: Park.html.text(c.querySelector('.duration')),
         views: Park.utils.parseCount(Park.html.text(c.querySelector('.views-count'))), uploader: Park.html.text(c.querySelector('.name'))});
     }
     return items;
@@ -156,7 +161,7 @@ Park.register({
       const encoded = /^video\.([^/]+)/.exec(itemId)[1], title = String(v.tf || v.t || '').trim();
       if (!title || itemId === id || seen.has(encoded)) continue;
       seen.add(encoded);
-      items.push({id: itemId, title, cover: v.i, coverAspect: 16/9, duration: String(v.d || ''),
+      items.push({id: itemId, title, cover: this.imageUrl(v.i || ''), coverAspect: 16/9, duration: String(v.d || ''),
         views: Park.utils.parseCount(String(v.n || '')), uploader: String(v.pn || '')});
     }
     return items;
@@ -234,8 +239,8 @@ Park.register({
   async detail(id) {
     id = this.validId(id);
     const url = this.BASE + '/' + id, {html, doc} = await this.getPage(url);
-    const title = doc.querySelector('meta[property="og:title"]')?.getAttribute('content'), cover = doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
-    if (!title || !cover) throw Park.error('PARSE', '成人视频详情解析失败');
+    const title = doc.querySelector('meta[property="og:title"]')?.getAttribute('content'), cover = this.imageUrl(doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || '');
+    if (!title) throw Park.error('PARSE', '成人视频详情解析失败');
     const tags = [], seen = new Set();
     for (const a of doc.querySelectorAll('a[href^="/tags/"]')) {
       const tag = a.getAttribute('href'), name = Park.html.text(a);
