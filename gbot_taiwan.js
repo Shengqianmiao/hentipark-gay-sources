@@ -3,7 +3,7 @@ Park.register({
   key:'gbot_taiwan', name:'G-BOT TAIWAN GV目录', version:'0.1.3', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#B94B54',
   description:'日本/台湾 GV 成人作品目录；商品以付费购买为主，部分页面提供免费预览，非免费完整片源',
-  language:'zh', homepage:'https://gbot.tw/', domains:['gbot.tw','www.pubu.com.tw'], imageHeaders: {Referer: 'https://gbot.tw/'},
+  language:'zh', homepage:'https://gbot.tw/', domains:['gbot.tw','www.pubu.com.tw'], imageHeaders: {Referer: 'https://gbot.tw/'}, imageHeaders: {Referer: 'https://gbot.tw/'},
   network:{mode:'auto'}, 
   defaultFeed:'latest', feeds:[{key:'latest',label:'最新 GV 作品'}],
   BASE:'https://gbot.tw/',
