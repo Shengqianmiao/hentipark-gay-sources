@@ -89,7 +89,7 @@ Park.register({
     return {id, title: id, cover, coverAspect: 16 / 9,
       url: 'https://www.cam4.com/' + id, mediaKind: 'video', chapters: null};
   },
-  async list(page = 1, gender = 'female') {
+  async list(page = 1, gender = 'male') {
     if (!['female', 'male', 'transgender', 'couple'].includes(gender)) throw Park.error('CONFIG', '筛选参数无效');
     const r = await this.http.post('https://www.cam4.com/graph', {readOnly: true, json: {query: 'query getTrendingCamsData($input: BroadcastsInput) { broadcasts(input: $input) {total items {id username showType viewers preview {src poster}}} }', variables: {input: {cursor: {first: 20, offset: (page - 1) * 20}, filters: [], gender, orderBy: 'trending'}}}, timeout: 30000});
     if (!r.ok) throw Park.error('HTTP', '直播请求失败', {status: r.status});
@@ -98,7 +98,7 @@ Park.register({
     if (!Array.isArray(rows)) throw Park.error('PARSE', '直播数据无效');
     return {items: rows.map(x => this.item(x)).filter(Boolean), page, hasNext: page * 20 < Number(data.data.broadcasts.total)};
   },
-  async feed(key, req = {}) { if (key !== 'popular') throw Park.error('CONFIG', '未知直播列表'); return this.list(Math.max(1, Math.floor(Number(req.page) || 1)), String(req.options?.gender || 'female')); },
+  async feed(key, req = {}) { if (key !== 'popular') throw Park.error('CONFIG', '未知直播列表'); return this.list(Math.max(1, Math.floor(Number(req.page) || 1)), String(req.options?.gender || 'male')); },
   publicUrl(value, base = this.BASE) {
     // CDN 主机会更换，只要求是公网 HTTPS 地址；作品身份仍按站点域名校验。
     try { const url = new URL(String(value).trim(), base); return Park.url.parse(url.href, base, [url.hostname]); } catch (_) { return null; }
