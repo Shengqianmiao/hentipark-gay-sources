@@ -1,5 +1,5 @@
 {
-  "name": "HentaiPark Gay / 男性向视频与直播源",
+  "name": "HentaiPark 独立站点视频源合集",
   "apiVersion": 2,
   "sources": [
     {
@@ -214,13 +214,13 @@
     },
     {
       "key": "chinese_gay_creators",
-      "name": "华语同志短片与夫夫日常",
-      "version": "0.1.0",
+      "name": "同志夫夫 Gay 日常",
+      "version": "0.1.2",
       "minAppVersion": "0.13.6",
       "type": "video",
-      "category": "shortvideo",
+      "category": "recording",
       "file": "chinese_gay_creators.js",
-      "description": "华语同志创作者、夫夫日常、BL短片与中国LGBT微纪录；公开公开视频可免费观看，时长和广告以原站为准"
+      "description": "独立官方频道：同志夫夫日常与公开短片；仅此一个频道，不与其他创作者合并"
     },
     {
       "key": "gayerdar",
@@ -351,6 +351,26 @@
       "category": "adult",
       "file": "erodrama_gay18.js",
       "description": "官方 Gay/BL 成人短剧专区；站方声明所有角色均为成年人，公开剧集免费，原站网页播放"
+    },
+    {
+      "key": "beitong_gay",
+      "name": "Beitong 北同",
+      "version": "0.1.2",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "recording",
+      "file": "beitong_gay.js",
+      "description": "独立官方频道：中国同志视角、人物访谈、生活内容与 LGBT 微纪录"
+    },
+    {
+      "key": "xiaoming_xiaoxuan",
+      "name": "小銘小玄夫夫日常",
+      "version": "0.1.2",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "recording",
+      "file": "xiaoming_xiaoxuan.js",
+      "description": "独立官方频道：华语夫夫生活、情侣 Vlog 与旅行内容"
     }
   ]
 }
