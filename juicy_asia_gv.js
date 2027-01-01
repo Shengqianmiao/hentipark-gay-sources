@@ -1,6 +1,6 @@
 /* JUICY ASIA GV：官方男同成人影音目录；网页播放/预告以原站为准。 */
 Park.register({
-  key:'juicy_asia_gv', name:'JUICY ASIA GV', version:'0.1.0', minAppVersion:'0.13.6',
+  key:'juicy_asia_gv', name:'JUICY ASIA GV', version:'0.1.1', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#D84B75',
   description:'台湾华语男同成人影音平台；官方说明作品收费，官网可见预告/片段，完整影片可能付费',
   language:'zh', homepage:'https://juicycc.com/', domains:['juicycc.com','cdn.juicycc.com'],
