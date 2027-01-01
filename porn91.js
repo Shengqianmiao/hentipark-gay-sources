@@ -9,7 +9,7 @@ Park.register({
     "ru": {"91视频":"91porn","成人视频社区，支持推荐、搜索和原画播放": "Сообщество видео для взрослых с рекомендациями, поиском и оригинальным качеством", "请求过于频繁，请稍后重试": "Слишком много запросов. Повторите попытку позже."},
     "ar": {"91视频":"91porn","成人视频社区，支持推荐、搜索和原画播放": "مجتمع فيديوهات للبالغين مع توصيات وبحث وتشغيل بالجودة الأصلية", "请求过于频繁，请稍后重试": "طلبات كثيرة جدًا. حاول مرة أخرى لاحقًا."},
   },
-  key: 'porn91', name: '91视频', version: '0.0.19', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#D81B60',
+  key: 'porn91', name: '91视频', version: '0.0.20', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#D81B60',
   description: '成人视频社区，支持推荐、搜索和原画播放', homepage: 'https://91porn.com', domains: ['91porn.com'], language: 'zh',
   network: {mode: 'auto', vpnHint: true}, imageHeaders: {Referer: 'https://91porn.com/'},
   media: {mode: 'native', scope: 'session', origin: 'https://91porn.com'},
@@ -83,7 +83,7 @@ Park.register({
       const videoId = /playvthumb_(\d+)/.exec(c.querySelector('[id^="playvthumb_"]')?.getAttribute('id') || '')?.[1];
       const coverId = /\/thumb\/(\d+)\./.exec(cover || '')?.[1];
       if (videoId && coverId && videoId !== coverId) continue;
-      if (!title?.trim() || !cover) continue;
+      if (!title?.trim()) continue;
       seen.add(id); items.push({id, title, cover, coverAspect: 16/9, duration: Park.html.text(c.querySelector('.duration'))});
     }
     return items;
@@ -208,8 +208,8 @@ Park.register({
     }
     const cover = doc.querySelector('video[poster]')?.getAttribute('poster') ||
       (doc.querySelector('#videodetails') && meta('image')) || thumbnail;
-    if (!title || !cover) throw Park.error('PARSE', '成人视频详情解析失败');
-    return {id, title, cover, coverAspect: 16/9, url, description: Park.html.text(doc.querySelector('#v_desc')),
+    if (!title) throw Park.error('PARSE', '成人视频详情解析失败');
+    return {id, title, cover: cover || '', coverAspect: 16/9, url, description: Park.html.text(doc.querySelector('#v_desc')),
       authors: [Park.html.text(doc.querySelector('#videodetails-content a[href*="UID="] .title'))].filter(Boolean),
       tags: [], related: this.cards(doc).filter(i => i.id !== id)};
   },
