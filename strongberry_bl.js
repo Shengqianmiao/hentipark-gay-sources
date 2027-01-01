@@ -2,10 +2,10 @@
 Park.register({
   key: 'strongberry_bl',
   name: 'STRONGBERRY 韩国BL短剧',
-  version: '0.1.0',
+  version: '0.1.1',
   minAppVersion: '0.13.6',
   type: 'video',
-  category: 'shortvideo',
+  category: 'recording',
   color: '#8D65B7',
   description: '韩国 STRONGBERRY 官方 BL 网剧、短剧与公开剧集片段；仅读取公开上传，会员专属内容不收录',
   language: 'ko',
