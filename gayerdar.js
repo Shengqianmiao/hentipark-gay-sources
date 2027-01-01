@@ -51,8 +51,8 @@ Park.register({
     if(!title) throw Park.error('PARSE','无法识别作品标题');
     const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content')||'';
     const cover=this.imageUrl(image);
-    const body=Park.html.text(doc.body);
-    const access=/\bFree\b/i.test(body)?'含免费单集；其他单集可能需 Coin/VIP/SVIP':'原站可能要求 Coin/VIP/SVIP 解锁';
+    // 系列详情页出现 Free 字样不代表整部系列免费；不据此推断所有单集权限。
+    const access='系列内单集权限可能不同；Free、Coin、VIP、SVIP 以原站每集标记为准，不能视为整部免费';
     return {id:url,title,url,cover:cover||'',subtitle:access,chapters:null,singleChapterId:'_'};
   },
   async webVideo(id){
