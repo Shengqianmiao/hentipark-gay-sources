@@ -152,3 +152,6 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 
 ### 下一步实机测试
 导入最新索引后，在 HentaiPark 中逐条测试：打开列表、打开详情、点播放、切换清晰度/章节、下一页、搜索。对需要登录/年龄确认/会员的站点，应在站点允许的正常流程内操作。若某条出现错误，请把源名称和错误截图发回；可据实际客户端报错继续修复。
+
+
+完整检查记录见 [`AUDIT_REPORT.md`](./AUDIT_REPORT.md)，包含 37 条活动源的播放方式、已知限制和客户端实测待办。
