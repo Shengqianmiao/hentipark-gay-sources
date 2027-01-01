@@ -13,6 +13,12 @@ Park.register({
   adultTitle(title){
     return !/(^|[^a-z])(teen|young|boy|boys|school|schoolboy|student|college|frat|son|step.?son|barely.?legal|underage)([^a-z]|$)/i.test(String(title||''));
   },
+  imageUrl(value) {
+    let u;
+    try { u = new URL(String(value || ''), this.BASE); } catch (_) { return ''; }
+    if (u.protocol !== 'https:') return '';
+    return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '';
+  },
   async load(url){
     const r=await this.http.get(url,{timeout:30000});
     if(!r.ok) throw Park.error('HTTP','GayFuckPorn 页面请求失败',{status:r.status});
@@ -32,7 +38,7 @@ Park.register({
       if(!title||!this.adultTitle(title)) continue;
       const img=node.querySelector('img');
       const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
-      const cover=this.safeUrl(raw||'');
+      const cover=this.imageUrl(raw||'');
       seen.add(m[2]);
       out.push({id:m[1]+'/'+m[2],title,url:href,cover:cover||'',coverAspect:16/9});
     }
@@ -63,7 +69,7 @@ Park.register({
     const title=Park.html.text(doc.querySelector('h1'));
     if(!title||!this.adultTitle(title)) throw Park.error('UNSUPPORTED','标题存在年龄或学生身份歧义，已跳过');
     const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
-    return {id:String(id),title,url,cover:this.safeUrl(image||'')||undefined,description:Park.html.text(doc.querySelector('.description,.video-description'))||'',singleChapterId:'_'};
+    return {id:String(id),title,url,cover:this.imageUrl(image||'')||undefined,description:Park.html.text(doc.querySelector('.description,.video-description'))||'',singleChapterId:'_'};
   },
   async webVideo(id){
     const d=await this.detail(id);
