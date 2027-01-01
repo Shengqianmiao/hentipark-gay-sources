@@ -2,10 +2,10 @@
 Park.register({
   key: 'dearstraight_bl',
   name: 'Dear Straight People 男同短剧',
-  version: '0.1.0',
+  version: '0.1.1',
   minAppVersion: '0.13.6',
   type: 'video',
-  category: 'shortvideo',
+  category: 'recording',
   color: '#D58A42',
   description: '新加坡 Dear Straight People 官方 Gay/BL 网剧与短片；仅读取公开上传，会员专属内容不收录',
   language: 'en',
