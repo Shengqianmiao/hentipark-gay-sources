@@ -9,7 +9,7 @@ Park.register({
     "ru": {"竖屏短视频，支持连续播放和搜索": "Вертикальные видео с непрерывным просмотром и поиском"},
     "ar": {"竖屏短视频，支持连续播放和搜索": "مقاطع عمودية تدعم التشغيل المتواصل والبحث"},
   },
-  key: 'fyptt', name: 'Fyptt', version: '0.0.11', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
+  key: 'fyptt', name: 'Fyptt', version: '0.0.12', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
   color: '#F34468', description: '竖屏短视频，支持连续播放和搜索', language: 'en',
   homepage: 'https://fyptt.to/', domains: ['fyptt.to'], network: {mode: 'native', vpnHint: true},
   imageHeaders: {Referer: 'https://fyptt.to/'},
@@ -63,7 +63,7 @@ Park.register({
       const cover = this.imageUrl(rawCover || '');
       if (!this.siteUrl(u) || !id || !title || seen.has(id)) continue;
       seen.add(id);
-      items.push({id, title, cover, coverAspect: Number(img.getAttribute('width')) / Number(img.getAttribute('height')) || 9/16,
+      items.push({id, title, cover, coverAspect: Number(img?.getAttribute('width')) / Number(img?.getAttribute('height')) || 9/16,
         url: u.href, uploaded: Park.html.text(c.querySelector('.fl-post-grid-date'))});
     }
     return items;
