@@ -93,7 +93,7 @@ Park.register({
       "熟女": "ناضجات"
     }
   },
-  key: 'rouvideo', name: '肉视频', version: '0.0.5', minAppVersion: '0.9.2', type: 'video', category: 'adult', color: '#E85D75',
+  key: 'rouvideo', name: '肉视频', version: '0.0.6', minAppVersion: '0.9.2', type: 'video', category: 'adult', color: '#E85D75',
   description: '成人视频库，支持分类、搜索与原生 HLS 播放', homepage: 'https://rou.video', domains: ['rou.video'], language: 'zh',
   linkPatterns: ['rou\\.video/v/([a-z0-9]+)(?:[/?#]|$)'], idPattern: '^[a-z0-9]{10,40}$',
   imageNetwork: {mode: 'browser', origin: 'https://rou.video', domains: ['v.rn252.xyz']},
@@ -272,7 +272,7 @@ Park.register({
       if (Array.isArray(v.tags) && v.tags.some(t => /AI短劇/.test(String(t || '')))) continue;
       const title = String(v.name || v.nameZh || '').trim();
       const cover = this.absolute(v.coverImageUrl || v.cover || '');
-      if (!title || !cover) continue;
+      if (!title) continue;
       seen.add(id);
       out.push({id, title, cover, coverAspect: 16 / 10, duration: this.formatDuration(v.duration), url: this.BASE + '/v/' + id});
     }
@@ -282,8 +282,8 @@ Park.register({
     const out = [], seen = new Set(), pattern = series ? /^\/s\/([a-z0-9]+)$/ : /^\/v\/([a-z0-9]+)$/;
     for (const a of doc.querySelectorAll('a[href]')) {
       const m = pattern.exec(a.getAttribute('href') || ''), img = a.querySelector('img'), title = Park.html.text(a.querySelector('h3')) || img?.getAttribute('alt') || '';
-      const cover = img?.getAttribute('src') || img?.getAttribute('data-src') || '';
-      if (!m || !title || !img || !a.querySelector('h3') || seen.has(m[1]) || /AI短劇/.test(a.textContent)) continue;
+      const cover = img?.getAttribute('data-src') || img?.getAttribute('data-original') || img?.getAttribute('data-lazy-src') || img?.getAttribute('src') || '';
+      if (!m || !title || !a.querySelector('h3') || seen.has(m[1]) || /AI短劇/.test(a.textContent)) continue;
       seen.add(m[1]); out.push({id: m[1], title, cover: this.absolute(cover), coverAspect: series ? 3 / 4 : 16 / 10,
         duration: [...a.querySelectorAll('span')].map(n => Park.html.text(n)).find(t => /^(?:\d+小時)?(?:\d+分)?(?:\d+秒)?$/.test(t) && t) || '', url: this.BASE + a.getAttribute('href')});
     }
@@ -354,7 +354,7 @@ Park.register({
     }
     const doc = Park.html.parse(html), data = this.jsonLd(doc);
     const title = String(data.name || Park.html.text(doc.querySelector('h1')) || '').trim(), cover = this.absolute((Array.isArray(data.thumbnailUrl) ? data.thumbnailUrl[0] : data.thumbnailUrl) || doc.querySelector('meta[property="og:image"]')?.getAttribute('content'));
-    if (!title || !cover) throw Park.error('PARSE', '成人视频详情解析失败');
+    if (!title) throw Park.error('PARSE', '成人视频详情解析失败');
     const tags = [...new Set((doc.querySelector('meta[name="keywords"]')?.getAttribute('content') || '').split(',').map(t => t.trim()).filter(Boolean))].map(name => ({name, keyword: name}));
     return {id, title, url: this.BASE + '/v/' + id, cover, coverAspect: 16 / 10, description: String(data.description || ''), uploaded: String(data.uploadDate || ''), tags: tags.length ? [{namespace: 'tag', label: '标签', tags}] : []};
   },
