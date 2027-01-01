@@ -2,10 +2,10 @@
 Park.register({
   key: 'mandee_bl',
   name: 'Mandee Channel 泰国BL短剧',
-  version: '0.1.0',
+  version: '0.1.1',
   minAppVersion: '0.13.6',
   type: 'video',
-  category: 'shortvideo',
+  category: 'recording',
   color: '#C16B92',
   description: '泰国 Mandee/DoMunDi 官方 BL 系列与公开剧集；按已知BL作品关键词筛选，原站网页播放',
   language: 'th',
