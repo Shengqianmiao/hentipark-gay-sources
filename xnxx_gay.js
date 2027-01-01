@@ -34,7 +34,7 @@ Park.register({
       if(!href) continue;
       let path;
       try { path=new URL(href).pathname; } catch (_) { continue; }
-      const m=/^\\/video-([A-Za-z0-9]+)(?:\\/([^/]+))?\\/?$/.exec(path);
+      const m=/^\/video-([A-Za-z0-9]+)(?:\/([^/]+))?\/?$/.exec(path);
       if(!m||seen.has(m[1])) continue;
 
       // 优先定位最近的视频卡片，避免固定向上五层时取到整页标题或广告容器。
