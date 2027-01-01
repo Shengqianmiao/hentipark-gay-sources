@@ -11,6 +11,12 @@ Park.register({
     const u=Park.url.parse(value,this.BASE);
     return u&&['gayerdar.com','shorts.gayerdar.com'].includes(u.hostname)&&u.protocol==='https:'?u.href:'';
   },
+  imageUrl(value) {
+    let u;
+    try { u = new URL(String(value || ''), this.BASE); } catch (_) { return ''; }
+    if (u.protocol !== 'https:') return '';
+    return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '';
+  },
   async page(url){
     const r=await this.http.get(url,{timeout:30000});
     if(!r.ok) throw Park.error('HTTP','Gayerdar 页面请求失败',{status:r.status});
