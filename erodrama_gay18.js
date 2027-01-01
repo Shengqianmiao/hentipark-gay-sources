@@ -1,6 +1,6 @@
 /* Erodrama Gay：官方 18+ 男男 AI 短剧目录；免费公开剧集，原站网页播放。 */
 Park.register({
-  key:'erodrama_gay18', name:'Erodrama 18+ Gay短剧', version:'0.1.3', minAppVersion:'0.13.6',
+  key:'erodrama_gay18', name:'Erodrama 18+ Gay短剧', version:'0.1.4', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#A64D79',
   description:'官方 Gay/BL 成人短剧专区；站方声明所有角色均为成年人，公开剧集免费，原站网页播放',
   language:'en', homepage:'https://erodrama.com/en/gay/', domains:['erodrama.com','www.erodrama.com'], imageHeaders: {Referer: 'https://erodrama.com/'},
@@ -26,18 +26,44 @@ Park.register({
     if(r.body.length>5*1024*1024) throw Park.error('PARSE','Erodrama 页面过大');
     return {doc:Park.html.parse(r.body),url:final.href};
   },
+  posterFrom(node){
+    if(!node) return '';
+    const selectors=['img','picture img','[data-poster]','[data-thumbnail]','[style*="background-image"]'];
+    for(const selector of selectors){
+      const el=node.matches?.(selector)?node:node.querySelector?.(selector);
+      if(!el) continue;
+      const raw=el.getAttribute('data-poster')||el.getAttribute('data-thumbnail')||
+        el.getAttribute('data-src')||el.getAttribute('data-original')||
+        el.getAttribute('data-lazy-src')||el.getAttribute('data-lazy')||
+        el.getAttribute('data-image')||el.getAttribute('src')||
+        el.getAttribute('srcset')||el.getAttribute('data-srcset')||'';
+      let value=raw;
+      if(/srcset/i.test(selector)||/\\s+\\d+(?:w|x)(?:,|$)/i.test(value)){
+        value=value.split(',')[0].trim().split(/\\s+/)[0];
+      }
+      if(!value){
+        const style=el.getAttribute('style')||'';
+        value=(style.match(/url\\((['"]?)(.*?)\\1\\)/i)||[])[2]||'';
+      }
+      if(value){
+        const cover=this.imageUrl(value);
+        if(cover) return cover;
+      }
+    }
+    return '';
+  },
   cards(doc){
     const out=[],seen=new Set();
     for(const a of doc.querySelectorAll('a[href]')){
       const href=this.safeUrl(a.getAttribute('href')||'');
-      if(!href||!/^\/en\/drama\/[a-z0-9-]+\/(?:ep-\d+\/)?$/i.test(new URL(href).pathname)||seen.has(href)) continue;
+      if(!href||!/^\\/en\\/drama\\/[a-z0-9-]+\\/(?:ep-\\d+\\/)?$/i.test(new URL(href).pathname)||seen.has(href)) continue;
       const title=Park.html.text(a);
-      if(!title||/^(?:episode\s*\d+|ep\.?\s*\d+)$/i.test(title)) continue;
-      let node=a;
-      for(let i=0;i<5&&node.parentElement;i++) node=node.parentElement;
-      const img=node.querySelector('img');
-      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
-      const cover=this.imageUrl(raw||'');
+      if(!title||/^(?:episode\\s*\\d+|ep\\.?\\s*\\d+)$/i.test(title)) continue;
+      let node=a,cover=this.posterFrom(a);
+      for(let i=0;!cover&&i<8&&node.parentElement;i++){
+        node=node.parentElement;
+        cover=this.posterFrom(node);
+      }
       seen.add(href);
       out.push({id:href,title,url:href,cover:cover||'',coverAspect:16/9});
     }
