@@ -10,7 +10,8 @@
       "type": "video",
       "category": "adult",
       "file": "pornhub.js",
-      "description": "综合成人视频，支持推荐、搜索和多清晰度播放"
+      "description": "综合成人视频，支持推荐、搜索和多清晰度播放",
+      "apiVersion": 2
     },
     {
       "key": "xvideos",
@@ -20,7 +21,8 @@
       "type": "video",
       "category": "adult",
       "file": "xvideos.js",
-      "description": "综合成人视频，支持排行、搜索和高清播放"
+      "description": "综合成人视频，支持排行、搜索和高清播放",
+      "apiVersion": 2
     },
     {
       "key": "xhamster",
@@ -30,7 +32,8 @@
       "type": "video",
       "category": "adult",
       "file": "xhamster.js",
-      "description": "综合成人视频，支持推荐、搜索和多清晰度播放"
+      "description": "综合成人视频，支持推荐、搜索和多清晰度播放",
+      "apiVersion": 2
     },
     {
       "key": "spankbang",
@@ -40,7 +43,8 @@
       "type": "video",
       "category": "adult",
       "file": "spankbang.js",
-      "description": "综合成人视频，支持推荐、搜索与多清晰度 MP4；可能需要站点验证"
+      "description": "综合成人视频，支持推荐、搜索与多清晰度 MP4；可能需要站点验证",
+      "apiVersion": 2
     },
     {
       "key": "eporner",
@@ -50,7 +54,8 @@
       "type": "video",
       "category": "adult",
       "file": "eporner.js",
-      "description": "成人视频目录、搜索与多清晰度 MP4"
+      "description": "成人视频目录、搜索与多清晰度 MP4",
+      "apiVersion": 2
     },
     {
       "key": "thumbzilla",
@@ -60,7 +65,8 @@
       "type": "video",
       "category": "adult",
       "file": "thumbzilla.js",
-      "description": "成人视频热门、搜索和多清晰度 MP4 播放"
+      "description": "成人视频热门、搜索和多清晰度 MP4 播放",
+      "apiVersion": 2
     },
     {
       "key": "rule34video",
@@ -70,7 +76,8 @@
       "type": "video",
       "category": "anime",
       "file": "rule34video.js",
-      "description": "同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4"
+      "description": "同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4",
+      "apiVersion": 2
     },
     {
       "key": "iwara",
@@ -80,7 +87,8 @@
       "type": "video",
       "category": "anime",
       "file": "iwara.js",
-      "description": "动画与创作视频，支持账号登录、关注动态、搜索、分级与多清晰度播放"
+      "description": "动画与创作视频，支持账号登录、关注动态、搜索、分级与多清晰度播放",
+      "apiVersion": 2
     },
     {
       "key": "redgifs",
@@ -90,7 +98,8 @@
       "type": "video",
       "category": "shortvideo",
       "file": "redgifs.js",
-      "description": "短视频热门、搜索与 MP4 播放"
+      "description": "短视频热门、搜索与 MP4 播放",
+      "apiVersion": 2
     },
     {
       "key": "porn91",
@@ -100,7 +109,8 @@
       "type": "video",
       "category": "adult",
       "file": "porn91.js",
-      "description": "成人视频社区，支持推荐、搜索和原画播放"
+      "description": "成人视频社区，支持推荐、搜索和原画播放",
+      "apiVersion": 2
     },
     {
       "key": "ixxx",
@@ -110,7 +120,8 @@
       "type": "video",
       "category": "adult",
       "file": "ixxx.js",
-      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放"
+      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放",
+      "apiVersion": 2
     },
     {
       "key": "tubesafari",
@@ -120,7 +131,8 @@
       "type": "video",
       "category": "adult",
       "file": "tubesafari.js",
-      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放"
+      "description": "综合成人视频搜索，常见来源优先原生播放，其他来源使用网页播放",
+      "apiVersion": 2
     },
     {
       "key": "rouvideo",
@@ -130,7 +142,8 @@
       "type": "video",
       "category": "adult",
       "file": "rouvideo.js",
-      "description": "成人视频库，支持分类、搜索与原生 HLS 播放"
+      "description": "成人视频库，支持分类、搜索与原生 HLS 播放",
+      "apiVersion": 2
     },
     {
       "key": "tikporn",
@@ -140,7 +153,8 @@
       "type": "video",
       "category": "shortvideo",
       "file": "tikporn.js",
-      "description": "竖屏短视频推荐，支持连续播放和搜索"
+      "description": "竖屏短视频推荐，支持连续播放和搜索",
+      "apiVersion": 2
     },
     {
       "key": "fyptt",
@@ -150,7 +164,8 @@
       "type": "video",
       "category": "shortvideo",
       "file": "fyptt.js",
-      "description": "竖屏短视频，支持连续播放和搜索"
+      "description": "竖屏短视频，支持连续播放和搜索",
+      "apiVersion": 2
     },
     {
       "key": "gayforit",
@@ -160,7 +175,8 @@
       "type": "video",
       "category": "adult",
       "file": "gayforit.js",
-      "description": "男性向公开视频目录，支持最新、搜索和网页播放"
+      "description": "男性向公开视频目录，支持最新、搜索和网页播放",
+      "apiVersion": 2
     },
     {
       "key": "icegay",
@@ -170,7 +186,8 @@
       "type": "video",
       "category": "adult",
       "file": "icegay.js",
-      "description": "男性向公开视频目录，支持热门、最新、搜索和网页播放"
+      "description": "男性向公开视频目录，支持热门、最新、搜索和网页播放",
+      "apiVersion": 2
     },
     {
       "key": "justthegays",
@@ -180,7 +197,8 @@
       "type": "video",
       "category": "adult",
       "file": "justthegays.js",
-      "description": "男性向公开视频目录，支持最新列表、详情和原站网页播放"
+      "description": "男性向公开视频目录，支持最新列表、详情和原站网页播放",
+      "apiVersion": 2
     },
     {
       "key": "gayforfans",
@@ -190,7 +208,8 @@
       "type": "video",
       "category": "adult",
       "file": "gayforfans.js",
-      "description": "男性向免费视频目录，支持最新/热门/趋势、搜索、详情与原站网页播放"
+      "description": "男性向免费视频目录，支持最新/热门/趋势、搜索、详情与原站网页播放",
+      "apiVersion": 2
     },
     {
       "key": "boyfriendtv",
@@ -200,7 +219,8 @@
       "type": "video",
       "category": "adult",
       "file": "boyfriendtv.js",
-      "description": "男性向公开视频目录，访客可访问影片、详情与原站网页播放"
+      "description": "男性向公开视频目录，访客可访问影片、详情与原站网页播放",
+      "apiVersion": 2
     },
     {
       "key": "gayerdar",
@@ -210,7 +230,8 @@
       "type": "video",
       "category": "adult",
       "file": "gayerdar.js",
-      "description": "18+ 男同成人系列目录；系列内单集可能分别为 Free、Coin、VIP 或 SVIP，整部不保证免费"
+      "description": "18+ 男同成人系列目录；系列内单集可能分别为 Free、Coin、VIP 或 SVIP，整部不保证免费",
+      "apiVersion": 2
     },
     {
       "key": "juicy_asia_gv",
@@ -220,7 +241,8 @@
       "type": "video",
       "category": "adult",
       "file": "juicy_asia_gv.js",
-      "description": "台湾华语男同成人影音目录；官网预告/片段可见，完整影片可能付费"
+      "description": "台湾华语男同成人影音目录；官网预告/片段可见，完整影片可能付费",
+      "apiVersion": 2
     },
     {
       "key": "gbot_taiwan",
@@ -230,7 +252,8 @@
       "type": "video",
       "category": "adult",
       "file": "gbot_taiwan.js",
-      "description": "日本/台湾 GV 成人作品目录；仅提供原站目录/预览入口，不代表免费完整片源"
+      "description": "日本/台湾 GV 成人作品目录；仅提供原站目录/预览入口，不代表免费完整片源",
+      "apiVersion": 2
     },
     {
       "key": "gayfuckporn",
@@ -240,7 +263,8 @@
       "type": "video",
       "category": "adult",
       "file": "gayfuckporn.js",
-      "description": "男同公开视频目录；过滤标题中明显年龄/学生身份歧义词，原站网页播放"
+      "description": "男同公开视频目录；过滤标题中明显年龄/学生身份歧义词，原站网页播放",
+      "apiVersion": 2
     },
     {
       "key": "xnxx_gay",
@@ -250,7 +274,8 @@
       "type": "video",
       "category": "adult",
       "file": "xnxx_gay.js",
-      "description": "XNXX Gay 分类目录；过滤标题中明显年龄/学生身份歧义词，原站网页播放"
+      "description": "XNXX Gay 分类目录；过滤标题中明显年龄/学生身份歧义词，原站网页播放",
+      "apiVersion": 2
     },
     {
       "key": "erodrama_gay18",
@@ -260,7 +285,8 @@
       "type": "video",
       "category": "adult",
       "file": "erodrama_gay18.js",
-      "description": "官方 Gay/BL 成人短剧目录；公开剧集可在原站免费网页播放，封面解析已修复；暂未发现可验证的原生媒体直链"
+      "description": "官方 Gay/BL 成人短剧目录；公开剧集可在原站免费网页播放，封面解析已修复；暂未发现可验证的原生媒体直链",
+      "apiVersion": 2
     }
   ]
 }
