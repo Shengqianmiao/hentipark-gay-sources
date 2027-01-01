@@ -114,3 +114,10 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 - [MeMindY Official](https://www.youtube.com/@MeMindYOfficial)
 
 规则已写入 `index.json`，共 37 条源；代码已提交并回读检查，尚未在 HentaiPark 客户端实机验证 RSS 列表与播放。
+
+## 新增：Erodrama 18+ 男同短剧
+
+- **Erodrama Gay**（`erodrama_gay18.js`）：接入官方 `/en/gay/` 男同/BL 短剧目录。站方页面明确说明仅面向 18+、所有角色均为成年人；并声明 Gay 专区公开剧集从第一集到当前已发布集数均免费、无需注册。规则读取公开目录和作品/单集页面，使用原站网页播放，不提取或伪造媒体直链。
+- 该站内容包含 AI 制作的男男短剧，页面目前说明暂无字幕；剧集数量会持续变化，RSS/目录内容以原站更新为准。
+- **已提交并登记**：新增 `erodrama_gay18.js`，已加入 `index.json`；当前共 38 条规则源。已确认代码写入和索引登记，尚未在 HentaiPark 客户端实机验证列表、详情和播放。
+- 其他候选：GagaOOLala 官网确有 BL/Gay 与 18+ 分类，但当前自动读取页面只返回 Cookie 同意页，暂不发布未经验证的解析器；Dekkoo 和 Peccadillo Player 以订阅/租赁为主，且短片目录含不同年龄主题，需逐部核对分级与详情结构后再接入，不能统一标成免费 18+。
