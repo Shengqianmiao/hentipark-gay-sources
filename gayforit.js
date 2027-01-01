@@ -1,12 +1,12 @@
 Park.register({
-  key: 'gayforit', name: 'GayForIt', version: '0.1.0', minAppVersion: '0.13.6',
+  key: 'gayforit', name: 'GayForIt', version: '0.1.1', minAppVersion: '0.13.6',
   type: 'video', category: 'adult', color: '#7A4BAA',
   description: '男性向免费公开视频目录；原站网页播放，高清会员内容仍由原站限制',
   homepage: 'https://www.gayforit.eu', domains: ['gayforit.eu'], language: 'en',
   network: {mode: 'auto'}, media: {mode: 'web', scope: 'session', origin: 'https://www.gayforit.eu'},
   defaultFeed: 'latest',
   feeds: [{key:'latest',label:'最新'},{key:'popular',label:'热门'}],
-  searchHint: '搜索 GayForIt 公开视频',
+  searchHint: '可搜 gay men、cute twink、pretty bottom、handsome hunk、Asian gay、adult uniform roleplay；只选明确成年演员内容',
   BASE: 'https://www.gayforit.eu',
   safeUrl(value) {
     const u = Park.url.parse(value, this.BASE);
