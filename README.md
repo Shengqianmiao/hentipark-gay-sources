@@ -39,3 +39,8 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 仅限成年人使用。请只访问由成年人自愿制作并合法发布的内容。
 
 - **hit.rehyzsazd.cc**（`hit-rehyzsazd.js`）：临时通用网页适配，页面结构尚未核实；搜索未启用，是否能列出视频取决于原站链接结构。
+
+
+## 男性向直播源
+
+- **CAM4 男性直播**（`cam4_men.js`）：基于 HentaiPark 上游 CAM4 直播适配，默认筛选男性主播公开直播间。男性主播不等于 Gay 专属；站点内的私密互动、礼物或其他增值功能可能收费。插件只列出公开房间，不绕过登录、付费或年龄验证。尚未在 HentaiPark 客户端实机验证，标记为待测试。
