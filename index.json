@@ -221,6 +221,16 @@
       "category": "live",
       "file": "cam4_men.js",
       "description": "男性主播公开直播列表；非Gay专属，房间内互动可能收费"
+    },
+    {
+      "key": "soop_men",
+      "name": "SOOP 男性直播",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "live",
+      "file": "soop_men.js",
+      "description": "按原站男性主播标签筛选公开直播；仅公开免费房间，直播播放待实测"
     }
   ]
 }
