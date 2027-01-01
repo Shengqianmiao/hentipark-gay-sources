@@ -26,15 +26,17 @@ Park.register({
   },
   cards(doc){
     const out=[],seen=new Set();
+    // 只接收路径明确属于影片/播放页的链接；不再把 product、资讯和导航页当成视频。
     for(const a of doc.querySelectorAll('a[href]')){
       const href=this.safeUrl(a.getAttribute('href')||'');
-      if(!href||href==='https://juicycc.com/'||seen.has(href)) continue;
+      if(!href||seen.has(href)) continue;
       const path=Park.url.parse(href,this.BASE)?.pathname||'';
-      if(!/(video|watch|movie|detail|play|product|film)/i.test(path)) continue;
-      const title=Park.html.text(a)||Park.html.text(a.querySelector('img')?.getAttribute('alt')||'');
-      if(!title||/about|privacy|terms|faq|login|register|more/i.test(title)) continue;
+      if(!/(?:^|\\/)(?:video|videos|watch|movie|movies|film|films)(?:\\/|$)/i.test(path)) continue;
       const img=a.querySelector('img');
-      const cover=img?this.imageUrl(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src')||''):'';
+      if(!img) continue;
+      const title=(Park.html.text(a)||img.getAttribute('alt')||img.getAttribute('title')||'').trim();
+      if(!title||/about|privacy|terms|faq|login|register|more|product|purchase|shop|商品|購買|资讯|資訊/i.test(title)) continue;
+      const cover=this.imageUrl(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src')||'');
       seen.add(href); out.push({id:href,title,url:href,cover:cover||'',coverAspect:16/9});
     }
     return out;
