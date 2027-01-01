@@ -2,7 +2,7 @@
 Park.register({
   key: 'chinese_gay_creators',
   name: '同志夫夫 Gay 日常',
-  version: '0.1.1',
+  version: '0.1.2',
   minAppVersion: '0.13.6',
   type: 'video',
   category: 'recording',
@@ -25,23 +25,23 @@ Park.register({
     return id;
   },
   decode(value) {
-    return Park.html.unescape(String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')).trim();
+    return Park.html.unescape(String(value || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).trim();
   },
   parse(xml) {
     if (typeof xml !== 'string' || xml.length > 2 * 1024 * 1024) throw Park.error('PARSE', '频道列表解析失败');
     const rows = [], seen = new Set();
-    for (const match of xml.matchAll(/<entry(?:\\s[^>]*)?>([\\s\\S]*?)<\\/entry>/gi)) {
+    for (const match of xml.matchAll(/<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/gi)) {
       const entry = match[1];
-      const id = this.decode(/<yt:videoId>([\\s\\S]*?)<\\/yt:videoId>/i.exec(entry)?.[1] || '');
-      const title = this.decode(/<title>([\\s\\S]*?)<\\/title>/i.exec(entry)?.[1] || '');
-      const published = this.decode(/<published>([\\s\\S]*?)<\\/published>/i.exec(entry)?.[1] || '');
-      const thumbTag = /<media:thumbnail\\b([^>]*)\\/?\\s*>/i.exec(entry)?.[1] || '';
-      const cover = /(?:^|\\s)url=["']([^"']+)["']/i.exec(thumbTag)?.[1] || '';
+      const id = this.decode(/<yt:videoId>([\s\S]*?)<\/yt:videoId>/i.exec(entry)?.[1] || '');
+      const title = this.decode(/<title>([\s\S]*?)<\/title>/i.exec(entry)?.[1] || '');
+      const published = this.decode(/<published>([\s\S]*?)<\/published>/i.exec(entry)?.[1] || '');
+      const thumbTag = /<media:thumbnail\b([^>]*)\/?\s*>/i.exec(entry)?.[1] || '';
+      const cover = /(?:^|\s)url=["']([^"']+)["']/i.exec(thumbTag)?.[1] || '';
       if (!/^[A-Za-z0-9_-]{11}$/.test(id) || !title || seen.has(id)) continue;
       seen.add(id);
       rows.push({
         id, title,
-        cover: /^https:\\/\\//i.test(cover) ? cover : '',
+        cover: /^https:\/\//i.test(cover) ? cover : '',
         url: 'https://www.youtube.com/watch?v=' + id,
         subtitle: this.CHANNEL_NAME + (published ? ' · ' + published.slice(0, 10) : ''),
         coverAspect: 16 / 9
