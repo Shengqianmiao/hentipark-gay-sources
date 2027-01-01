@@ -13,6 +13,12 @@ Park.register({
   adultTitle(title){
     return !/(^|[^a-z])(teen|young|boy|boys|school|schoolboy|student|college|frat|son|step.?son|barely.?legal|underage)([^a-z]|$)/i.test(String(title||''));
   },
+  imageUrl(value) {
+    let u;
+    try { u = new URL(String(value || ''), this.BASE); } catch (_) { return ''; }
+    if (u.protocol !== 'https:') return '';
+    return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '';
+  },
   async load(url){
     const r=await this.http.get(url,{timeout:30000});
     if(!r.ok) throw Park.error('HTTP','XNXX 页面请求失败',{status:r.status});
@@ -32,9 +38,9 @@ Park.register({
       if(!title||!this.adultTitle(title)) continue;
       const img=node.querySelector('img');
       const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
-      const cover=Park.url.parse(raw||'',this.BASE);
+      const cover=this.imageUrl(raw||'');
       seen.add(m[1]);
-      out.push({id:m[1]+(m[2]?'/'+m[2]:''),title,url:href,cover:cover?cover.href:undefined,coverAspect:16/9});
+      out.push({id:m[1]+(m[2]?'/'+m[2]:''),title,url:href,cover:cover||'',coverAspect:16/9});
     }
     return out;
   },
