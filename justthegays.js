@@ -1,16 +1,22 @@
 Park.register({
-  key: 'justthegays', name: 'JustTheGays', version: '0.1.0', minAppVersion: '0.13.6',
+  key: 'justthegays', name: 'JustTheGays', version: '0.1.2', minAppVersion: '0.13.6',
   type: 'video', category: 'adult', color: '#D64B87',
   description: '男性向公开视频聚合目录；仅使用原站网页播放器，不提取或伪造媒体直链',
   homepage: 'https://justthegays.tv', domains: ['justthegays.tv'], language: 'en',
   network: {mode: 'auto'},
-  media: {mode: 'web', origin: 'https://justthegays.tv'},
+  
   defaultFeed: 'latest',
   feeds: [{key:'latest',label:'最新'}],
   BASE: 'https://justthegays.tv',
   safeUrl(value) {
     const u=Park.url.parse(value,this.BASE);
     return u && Park.url.site(this,u) ? u.href : '';
+  },
+  imageUrl(value) {
+    let u;
+    try { u = new URL(String(value || ''), this.BASE); } catch (_) { return ''; }
+    if (u.protocol !== 'https:') return '';
+    return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '';
   },
   async page(url) {
     const r=await this.http.get(url,{timeout:30000});
@@ -32,9 +38,9 @@ Park.register({
       if(!title) continue;
       const img=node.querySelector('img');
       const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
-      const cover=this.safeUrl(raw||'');
+      const cover=this.imageUrl(raw||'');
       seen.add(m[1]);
-      out.push({id:m[1],title, url:href,cover:cover||undefined,coverAspect:16/9});
+      out.push({id:m[1],title, url:href,cover:cover||'',coverAspect:16/9});
     }
     return out;
   },
@@ -57,7 +63,7 @@ Park.register({
     const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
     if(!title) throw Park.error('PARSE','视频详情解析失败');
     const description=Park.html.text(doc.querySelector('.description,.video-description,.entry-content'))||'';
-    return {id:slug,title,url,cover:this.safeUrl(image||'')||undefined,description,authors:[],chapters:null,singleChapterId:'_'};
+    return {id:slug,title,url,cover:this.imageUrl(image||'')||'',description,authors:[],chapters:null,singleChapterId:'_'};
   },
   async webVideo(id) {
     const d=await this.detail(id);
