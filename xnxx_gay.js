@@ -2,7 +2,7 @@ Park.register({
   key:'xnxx_gay',name:'XNXX Gay',version:'0.1.3',minAppVersion:'0.13.6',
   type:'video',category:'adult',color:'#E0A12E',
   description:'XNXX Gay 分类免费视频目录；跳过标题含年龄/学生身份风险词条，原站网页播放',
-  homepage:'https://www.xnxx.com/gay',domains:['xnxx.com','www.xnxx.com','xnxx-cdn.com'], imageHeaders: {Referer: 'https://www.xnxx.com/'},
+  homepage:'https://www.xnxx.com/gay',domains:['xnxx.com','www.xnxx.com','xnxx-cdn.com'], imageHeaders: {Referer: 'https://www.xnxx.com/'}, imageHeaders: {Referer: 'https://www.xnxx.com/'},
   network:{mode:'auto'},
   defaultFeed:'latest',feeds:[{key:'latest',label:'最新'},{key:'popular',label:'热门'}],
   BASE:'https://www.xnxx.com',
