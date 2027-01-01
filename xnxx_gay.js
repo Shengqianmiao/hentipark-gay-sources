@@ -1,8 +1,8 @@
 Park.register({
-  key:'xnxx_gay',name:'XNXX Gay',version:'0.1.2',minAppVersion:'0.13.6',
+  key:'xnxx_gay',name:'XNXX Gay',version:'0.1.3',minAppVersion:'0.13.6',
   type:'video',category:'adult',color:'#E0A12E',
   description:'XNXX Gay 分类免费视频目录；跳过标题含年龄/学生身份风险词条，原站网页播放',
-  homepage:'https://www.xnxx.com/gay',domains:['xnxx.com','www.xnxx.com','xnxx-cdn.com'],
+  homepage:'https://www.xnxx.com/gay',domains:['xnxx.com','www.xnxx.com','xnxx-cdn.com'], imageHeaders: {Referer: 'https://www.xnxx.com/'},
   network:{mode:'auto'},
   defaultFeed:'latest',feeds:[{key:'latest',label:'最新'},{key:'popular',label:'热门'}],
   BASE:'https://www.xnxx.com',
@@ -37,7 +37,7 @@ Park.register({
       const title=Park.html.text(a)||Park.html.text(node.querySelector('p,h2,h3,.title'));
       if(!title||!this.adultTitle(title)) continue;
       const img=node.querySelector('img');
-      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
+      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
       const cover=this.imageUrl(raw||'');
       seen.add(m[1]);
       out.push({id:m[1]+(m[2]?'/'+m[2]:''),title,url:href,cover:cover||'',coverAspect:16/9});
