@@ -155,7 +155,7 @@
     {
       "key": "gayforit",
       "name": "GayForIt",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
       "category": "adult",
@@ -185,7 +185,7 @@
     {
       "key": "gayforfans",
       "name": "GayForFans",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
       "category": "adult",
@@ -195,7 +195,7 @@
     {
       "key": "boyfriendtv",
       "name": "BoyFriendTV",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
       "category": "adult",
