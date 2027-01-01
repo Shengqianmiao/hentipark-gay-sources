@@ -121,3 +121,34 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 - 该站内容包含 AI 制作的男男短剧，页面目前说明暂无字幕；剧集数量会持续变化，RSS/目录内容以原站更新为准。
 - **已提交并登记**：新增 `erodrama_gay18.js`，已加入 `index.json`；当前共 38 条规则源。已确认代码写入和索引登记，尚未在 HentaiPark 客户端实机验证列表、详情和播放。
 - 其他候选：GagaOOLala 官网确有 BL/Gay 与 18+ 分类，但当前自动读取页面只返回 Cookie 同意页，暂不发布未经验证的解析器；Dekkoo 和 Peccadillo Player 以订阅/租赁为主，且短片目录含不同年龄主题，需逐部核对分级与详情结构后再接入，不能统一标成免费 18+。
+
+## 全仓库播放规则审计（2027-01-02）
+
+本轮对当前索引中的 37 条规则进行了源码静态审查，核对了规则注册、列表入口、详情入口以及原生媒体解析或网页播放器入口。**静态审查不等于 HentaiPark 客户端实机播放测试**：本轮没有连接用户手机，也无法在客户端会话中逐条播放所有站点。
+
+### 本轮修复
+- `cam4_men.js`：修正默认性别筛选为 `male`。此前列表配置虽然显示男性主播，但请求回退值错误地使用 `female`，可能返回女性直播间。
+- `gbot_taiwan.js`：网页播放器允许跳转至规则已声明的 `www.pubu.com.tw`，并校验最终跳转仍在站点白名单内。
+- `juicy_asia_gv.js`、`gayerdar.js`：增加最终响应 URL 白名单校验，避免页面重定向后仍被当作原站作品。
+- `index.json`：移除未经页面结构验证的 `hit-rehyzsazd` 占位规则。对应 JS 文件保留在仓库，但不再由订阅索引发布，避免客户端出现无法保证列表有效的空壳源。
+
+### 37 条已登记规则的静态审查分组
+| 分组 | 规则 |
+|---|---|
+| 成人视频/动画/短视频通用源（15） | `pornhub`, `xvideos`, `xhamster`, `spankbang`, `eporner`, `thumbzilla`, `rule34video`, `iwara`, `redgifs`, `porn91`, `ixxx`, `tubesafari`, `rouvideo`, `tikporn`, `fyptt` |
+| 男性向成人视频目录（10） | `gayforit`, `icegay`, `justthegays`, `gayforfans`, `boyfriendtv`, `gayerdar`, `juicy_asia_gv`, `gbot_taiwan`, `gayfuckporn`, `xnxx_gay` |
+| 男性主播直播（2） | `cam4_men`, `soop_men` |
+| 官方 YouTube 同志/BL 频道（9） | `xiaolan_gay_shorts`, `chinese_gay_creators`, `strongberry_bl`, `oxin_bl`, `dearstraight_bl`, `gagaoolala_bl`, `gagaoolala_zh`, `mandee_bl`, `memindy_bl` |
+| 明确 18+ Gay 短剧（1） | `erodrama_gay18` |
+
+### 客户端验证边界与已知限制
+- 37 条规则都保留各自声明的列表、详情及播放入口；播放方式分为原站网页播放器、原生 MP4/HLS/API 媒体解析、官方 YouTube 网页播放器或直播 HLS。
+- YouTube RSS 仅包含官方频道近期公开上传；会员专属、下架、地区受限或标题未命中关键词的视频不会显示。YouTube 网页播放器还受客户端 WebView、地区和账号状态影响。
+- Iwara、部分成人站点和直播服务可能要求登录、年龄确认、Cookie、地区可用性或临时授权；规则不会绕过这些限制。
+- Gayerdar、JUICY ASIA、G-BOT 的完整作品可能收费；目录/预告可打开不代表完整影片免费。
+- `cam4_men`、`soop_men` 是男性主播筛选，不代表主播性取向或内容一定是 Gay；房间互动/礼物可能收费。
+- `erodrama_gay18` 官方 Gay 专区当前说明公开剧集免费、无需注册、仅限 18+，并声明所有角色均为成年人；实际网页播放仍需客户端验证。
+- `hit-rehyzsazd.js` 仍在仓库作为未验证备份文件，但已从活动索引移除。
+
+### 下一步实机测试
+导入最新索引后，在 HentaiPark 中逐条测试：打开列表、打开详情、点播放、切换清晰度/章节、下一页、搜索。对需要登录/年龄确认/会员的站点，应在站点允许的正常流程内操作。若某条出现错误，请把源名称和错误截图发回；可据实际客户端报错继续修复。
