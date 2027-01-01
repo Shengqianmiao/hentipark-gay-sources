@@ -203,26 +203,6 @@
       "description": "男性向公开视频目录，访客可访问影片、详情与原站网页播放"
     },
     {
-      "key": "cam4_men",
-      "name": "CAM4 男性直播",
-      "version": "0.1.0",
-      "minAppVersion": "0.13.6",
-      "type": "video",
-      "category": "live",
-      "file": "cam4_men.js",
-      "description": "男性主播公开直播列表；非Gay专属，房间内互动可能收费"
-    },
-    {
-      "key": "soop_men",
-      "name": "SOOP 男性直播",
-      "version": "0.1.0",
-      "minAppVersion": "0.13.6",
-      "type": "video",
-      "category": "live",
-      "file": "soop_men.js",
-      "description": "按原站男性主播标签筛选公开直播；仅公开免费房间，直播播放待实测"
-    },
-    {
       "key": "xiaolan_gay_shorts",
       "name": "小蓝视频（YouTube公开短片）",
       "version": "0.1.1",
@@ -295,70 +275,70 @@
     {
       "key": "strongberry_bl",
       "name": "STRONGBERRY 韩国BL短剧",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
-      "category": "shortvideo",
+      "category": "recording",
       "file": "strongberry_bl.js",
       "description": "韩国 STRONGBERRY 官方 BL 网剧、短剧与公开剧集片段；官方频道公开RSS，原站网页播放"
     },
     {
       "key": "oxin_bl",
       "name": "Oxin Films 菲律宾BL短剧",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
-      "category": "shortvideo",
+      "category": "recording",
       "file": "oxin_bl.js",
       "description": "菲律宾 Oxin Films 官方 BL 系列、迷你剧与公开剧集；官方频道公开RSS，原站网页播放"
     },
     {
       "key": "dearstraight_bl",
       "name": "Dear Straight People 男同短剧",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
-      "category": "shortvideo",
+      "category": "recording",
       "file": "dearstraight_bl.js",
       "description": "新加坡 Dear Straight People 官方 Gay/BL 网剧与短片；官方频道公开RSS，原站网页播放"
     },
     {
       "key": "gagaoolala_bl",
       "name": "GagaOOLala BL短剧（国际频道）",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
-      "category": "shortvideo",
+      "category": "recording",
       "file": "gagaoolala_bl.js",
       "description": "GagaOOLala 官方 LGBTQ/BL 影集、微短剧与公开片段；官方频道公开RSS，原站网页播放"
     },
     {
       "key": "gagaoolala_zh",
       "name": "GagaOOLala BL短剧（华语频道）",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
-      "category": "shortvideo",
+      "category": "recording",
       "file": "gagaoolala_zh.js",
       "description": "GagaOOLala 华语官方频道的男同/BL 影集、短剧与公开片段；官方频道公开RSS，原站网页播放"
     },
     {
       "key": "mandee_bl",
       "name": "Mandee Channel 泰国BL短剧",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
-      "category": "shortvideo",
+      "category": "recording",
       "file": "mandee_bl.js",
       "description": "泰国 Mandee/DoMunDi 官方 BL 系列与公开剧集；官方RSS公开内容"
     },
     {
       "key": "memindy_bl",
       "name": "MeMindY 泰国BL短剧",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
-      "category": "shortvideo",
+      "category": "recording",
       "file": "memindy_bl.js",
       "description": "泰国 MeMindY 官方男男 BL 系列与公开剧集；官方RSS公开内容"
     },
