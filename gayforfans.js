@@ -1,9 +1,9 @@
 Park.register({
-  key:'gayforfans',name:'GayForFans',version:'0.1.1',minAppVersion:'0.13.6',
+  key:'gayforfans',name:'GayForFans',version:'0.1.2',minAppVersion:'0.13.6',
   type:'video',category:'adult',color:'#C84C82',
   description:'男性向公开视频目录；列表为免费公开影片，原站网页播放',
   homepage:'https://gayforfans.com',domains:['gayforfans.com','cdn.gff.network'],
-  network:{mode:'auto'},media:{mode:'web',origin:'https://gayforfans.com'},
+  network:{mode:'auto'},
   defaultFeed:'latest',
   searchHint:'可搜 gay men、cute twink、pretty bottom、handsome hunk、Asian gay、adult uniform roleplay；只选明确成年演员内容',
   feeds:[
@@ -34,11 +34,11 @@ Park.register({
       if(!title) continue;
       const img=node.querySelector('img');
       const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
-      const cover=this.safeUrl(raw||'');
+      const cover=this.imageUrl(raw||'');
       const locked=/locked|premium|members only/i.test(Park.html.text(node));
       if(locked) continue;
       seen.add(id);
-      items.push({id,title,url:href,cover:cover||undefined});
+      items.push({id,title,url:href,cover:cover||''});
     }
     return items;
   },
@@ -72,7 +72,7 @@ Park.register({
     if(!title) throw Park.error('PARSE','GayForFans 详情页解析失败');
     const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
     const desc=Park.html.text(doc.querySelector('[class*="description"],.video-description'));
-    return {id,title,url,cover:this.safeUrl(image||'')||undefined,description:desc||'',singleChapterId:'_'};
+    return {id,title,url,cover:this.imageUrl(image||'')||'',description:desc||'',singleChapterId:'_'};
   },
   async webVideo(id){
     const d=await this.detail(id);
