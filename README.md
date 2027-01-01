@@ -44,3 +44,6 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 ## 男性向直播源
 
 - **CAM4 男性直播**（`cam4_men.js`）：基于 HentaiPark 上游 CAM4 直播适配，默认筛选男性主播公开直播间。男性主播不等于 Gay 专属；站点内的私密互动、礼物或其他增值功能可能收费。插件只列出公开房间，不绕过登录、付费或年龄验证。尚未在 HentaiPark 客户端实机验证，标记为待测试。
+
+
+- **SOOP 男性直播**（`soop_men.js`）：使用 SOOP 原站 `남캠` 男性主播标签搜索，并仅保留公开、非密码、非订阅房间；不是 Gay 身份认证，男性主播不一定是同性恋。需要在客户端验证实时列表和播放。
