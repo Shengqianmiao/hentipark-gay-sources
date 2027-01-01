@@ -69,7 +69,7 @@ Park.register({
     const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
     if(!title) throw Park.error('PARSE','视频详情解析失败');
     const authors=Array.from(doc.querySelectorAll('a[href*="/channels/"],a[href*="/pornstars/"]')).map(a=>Park.html.text(a)).filter(Boolean);
-    return {id:String(id),title,url,cover:this.safeUrl(image)||undefined,description:'',authors,chapters:null,singleChapterId:'_'};
+    return {id:String(id),title,url,cover:this.imageUrl(image)||'',description:'',authors,chapters:null,singleChapterId:'_'};
   },
   async webVideo(id) {
     const d=await this.detail(id);
