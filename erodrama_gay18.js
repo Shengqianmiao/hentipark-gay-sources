@@ -38,12 +38,12 @@ Park.register({
         el.getAttribute('data-image')||el.getAttribute('src')||
         el.getAttribute('srcset')||el.getAttribute('data-srcset')||'';
       let value=raw;
-      if(/srcset/i.test(selector)||/\\s+\\d+(?:w|x)(?:,|$)/i.test(value)){
-        value=value.split(',')[0].trim().split(/\\s+/)[0];
+      if(/srcset/i.test(selector)||/\s+\d+(?:w|x)(?:,|$)/i.test(value)){
+        value=value.split(',')[0].trim().split(/\s+/)[0];
       }
       if(!value){
         const style=el.getAttribute('style')||'';
-        value=(style.match(/url\\((['"]?)(.*?)\\1\\)/i)||[])[2]||'';
+        value=(style.match(/url\((['"]?)(.*?)\1\)/i)||[])[2]||'';
       }
       if(value){
         const cover=this.imageUrl(value);
@@ -56,9 +56,9 @@ Park.register({
     const out=[],seen=new Set();
     for(const a of doc.querySelectorAll('a[href]')){
       const href=this.safeUrl(a.getAttribute('href')||'');
-      if(!href||!/^\\/en\\/drama\\/[a-z0-9-]+\\/(?:ep-\\d+\\/)?$/i.test(new URL(href).pathname)||seen.has(href)) continue;
+      if(!href||!/^\/en\/drama\/[a-z0-9-]+\/(?:ep-\d+\/)?$/i.test(new URL(href).pathname)||seen.has(href)) continue;
       const title=Park.html.text(a);
-      if(!title||/^(?:episode\\s*\\d+|ep\\.?\\s*\\d+)$/i.test(title)) continue;
+      if(!title||/^(?:episode\s*\d+|ep\.?\s*\d+)$/i.test(title)) continue;
       let node=a,cover=this.posterFrom(a);
       for(let i=0;!cover&&i<8&&node.parentElement;i++){
         node=node.parentElement;
