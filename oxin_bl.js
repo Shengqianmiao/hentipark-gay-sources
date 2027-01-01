@@ -19,7 +19,7 @@ Park.register({
   CHANNEL_ID: 'UC3mvG0KIKHT7MsaWMjB3dDw',
   RSS: 'https://www.youtube.com/feeds/videos.xml?channel_id=UC3mvG0KIKHT7MsaWMjB3dDw',
   isDrama(title) {
-    return /(\\bBL\\b|boys.? love|gay|queer|LGBT|男同|同志|微短剧|短剧|web.?drama|series|drama|episode|\\bEP\\.?\\s*\\d|short film|micro.?drama|剧集)/i.test(String(title || ''));
+    return /(\bBL\b|boys.? love|gay|queer|LGBT|男同|同志|微短剧|短剧|web.?drama|series|drama|episode|\bEP\.?\s*\d|short film|micro.?drama|剧集)/i.test(String(title || ''));
   },
   validId(value) {
     const id = String(value || '');
@@ -27,21 +27,21 @@ Park.register({
     return id;
   },
   decode(value) {
-    return Park.html.unescape(String(value || '').replace(/<!\\[CDATA\\[([\\s\\S]*?)\\]\\]>/g, '$1')).trim();
+    return Park.html.unescape(String(value || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')).trim();
   },
   parse(xml) {
     if (typeof xml !== 'string' || xml.length > 2 * 1024 * 1024) throw Park.error('PARSE', '频道列表解析失败');
     const rows = [], seen = new Set();
-    for (const match of xml.matchAll(/<entry(?:\\s[^>]*)?>([\\s\\S]*?)<\\/entry>/gi)) {
+    for (const match of xml.matchAll(/<entry(?:\s[^>]*)?>([\s\S]*?)<\/entry>/gi)) {
       const entry = match[1];
-      const id = this.decode(/<yt:videoId>([\\s\\S]*?)<\\/yt:videoId>/i.exec(entry)?.[1] || '');
-      const title = this.decode(/<title>([\\s\\S]*?)<\\/title>/i.exec(entry)?.[1] || '');
-      const published = this.decode(/<published>([\\s\\S]*?)<\\/published>/i.exec(entry)?.[1] || '');
-      const thumbTag = /<media:thumbnail\\b([^>]*)\\/?\\s*>/i.exec(entry)?.[1] || '';
-      const cover = /(?:^|\\s)url=["']([^"']+)["']/i.exec(thumbTag)?.[1] || '';
+      const id = this.decode(/<yt:videoId>([\s\S]*?)<\/yt:videoId>/i.exec(entry)?.[1] || '');
+      const title = this.decode(/<title>([\s\S]*?)<\/title>/i.exec(entry)?.[1] || '');
+      const published = this.decode(/<published>([\s\S]*?)<\/published>/i.exec(entry)?.[1] || '');
+      const thumbTag = /<media:thumbnail\b([^>]*)\/?\s*>/i.exec(entry)?.[1] || '';
+      const cover = /(?:^|\s)url=["']([^"']+)["']/i.exec(thumbTag)?.[1] || '';
       if (!/^[A-Za-z0-9_-]{11}$/.test(id) || !title || seen.has(id) || !this.isDrama(title)) continue;
       seen.add(id);
-      rows.push({id, title, cover: /^https:\\/\\//i.test(cover) ? cover : '',
+      rows.push({id, title, cover: /^https:\/\//i.test(cover) ? cover : '',
         url: 'https://www.youtube.com/watch?v=' + id,
         subtitle: published ? published.slice(0, 10) : '公开视频', coverAspect: 16/9});
     }
