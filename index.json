@@ -281,6 +281,26 @@
       "category": "adult",
       "file": "gbot_taiwan.js",
       "description": "日本/台湾 GV 成人作品目录；商品以付费购买为主，部分页面提供免费预览"
+    },
+    {
+      "key": "gayfuckporn",
+      "name": "GayFuckPorn",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "gayfuckporn.js",
+      "description": "男同公开视频目录；过滤标题中明显年龄/学生身份歧义词，原站网页播放"
+    },
+    {
+      "key": "xnxx_gay",
+      "name": "XNXX Gay",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "adult",
+      "file": "xnxx_gay.js",
+      "description": "XNXX Gay 分类目录；过滤标题中明显年龄/学生身份歧义词，原站网页播放"
     }
   ]
 }
