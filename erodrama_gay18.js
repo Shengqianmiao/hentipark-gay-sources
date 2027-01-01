@@ -1,6 +1,6 @@
 /* Erodrama Gay：官方 18+ 男男 AI 短剧目录；免费公开剧集，原站网页播放。 */
 Park.register({
-  key:'erodrama_gay18', name:'Erodrama 18+ Gay短剧', version:'0.1.4', minAppVersion:'0.13.6',
+  key:'erodrama_gay18', name:'Erodrama 18+ Gay短剧', version:'0.1.5', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#A64D79',
   description:'官方 Gay/BL 成人短剧专区；站方声明所有角色均为成年人，公开剧集免费，原站网页播放',
   language:'en', homepage:'https://erodrama.com/en/gay/', domains:['erodrama.com','www.erodrama.com'], imageHeaders: {Referer: 'https://erodrama.com/'},
