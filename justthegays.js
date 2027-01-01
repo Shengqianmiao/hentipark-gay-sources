@@ -1,5 +1,5 @@
 Park.register({
-  key: 'justthegays', name: 'JustTheGays', version: '0.1.2', minAppVersion: '0.13.6',
+  key: 'justthegays', name: 'JustTheGays', version: '0.1.3', minAppVersion: '0.13.6',
   type: 'video', category: 'adult', color: '#D64B87',
   description: '男性向公开视频聚合目录；仅使用原站网页播放器，不提取或伪造媒体直链',
   homepage: 'https://justthegays.tv', domains: ['justthegays.tv'], language: 'en',
@@ -37,7 +37,7 @@ Park.register({
       const title=Park.html.text(a)||Park.html.text(node.querySelector('h2,h3,.title'));
       if(!title) continue;
       const img=node.querySelector('img');
-      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
+      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
       const cover=this.imageUrl(raw||'');
       seen.add(m[1]);
       out.push({id:m[1],title, url:href,cover:cover||'',coverAspect:16/9});
