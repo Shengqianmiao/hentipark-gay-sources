@@ -14,7 +14,9 @@ Park.register({
   async page(url){
     const r=await this.http.get(url,{timeout:30000});
     if(!r.ok) throw Park.error('HTTP','G-BOT 页面请求失败',{status:r.status});
-    const finalUrl=Park.url.response(this,r,url);\n    if(!this.safeUrl(finalUrl.href)) throw Park.error('BLOCKED','G-BOT 页面跳转到非预期地址');\n    return {doc:Park.html.parse(r.body),url:finalUrl.href};
+    const finalUrl=Park.url.response(this,r,url);
+    if(!this.safeUrl(finalUrl.href)) throw Park.error('BLOCKED','G-BOT 页面跳转到非预期地址');
+    return {doc:Park.html.parse(r.body),url:finalUrl.href};
   },
   cards(doc){
     const out=[],seen=new Set();
