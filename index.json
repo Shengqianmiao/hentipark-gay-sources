@@ -205,32 +205,32 @@
     {
       "key": "gayerdar",
       "name": "Gayerdar 男同成人视频",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "minAppVersion": "0.13.6",
       "type": "video",
       "category": "adult",
       "file": "gayerdar.js",
-      "description": "18+ 男同性恋成人视频与短剧目录；部分单集免费，其余 Coin/VIP/SVIP 付费，播放回原站"
+      "description": "18+ 男同成人系列目录；系列内单集可能分别为 Free、Coin、VIP 或 SVIP，整部不保证免费"
     },
     {
       "key": "juicy_asia_gv",
       "name": "JUICY ASIA GV",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "minAppVersion": "0.13.6",
       "type": "video",
       "category": "adult",
       "file": "juicy_asia_gv.js",
-      "description": "台湾华语男同成人影音平台；官网可见预告/片段，完整影片可能付费"
+      "description": "台湾华语男同成人影音目录；官网预告/片段可见，完整影片可能付费"
     },
     {
       "key": "gbot_taiwan",
       "name": "G-BOT TAIWAN GV目录",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "minAppVersion": "0.13.6",
       "type": "video",
       "category": "adult",
       "file": "gbot_taiwan.js",
-      "description": "日本/台湾 GV 成人作品目录；商品以付费购买为主，部分页面提供免费预览"
+      "description": "日本/台湾 GV 成人作品目录；仅提供原站目录/预览入口，不代表免费完整片源"
     },
     {
       "key": "gayfuckporn",
