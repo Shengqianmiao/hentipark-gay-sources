@@ -14,7 +14,7 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 - 从活动索引移除 CAM4 男性主播、SOOP 男性主播：原站筛选依据是男性性别/男性主播标签，不能证明主播是同性恋，也不能满足 Gay 直播分类要求。旧 JS 文件保留在仓库作为未发布文件，不会再被订阅安装。
 - 将 7 个官方 BL 短剧规则从 `shortvideo` 改为 `recording`：它们是连续剧/短剧的录播目录，不应进入 HentaiPark 的竖屏短视频流。
 - 7 个 BL 规则版本升至 `0.1.1`，索引同步更新。
-- 索引 JSON 可解析；活动源 key 无重复；所有索引引用的 JS 文件均在仓库根目录中。
+- 索引 JSON 可解析；活动源 key 无重复；35 个索引 JS 文件均逐个回读，均有注册、目录、详情和播放处理函数。此项为静态检查，不等于原站实时可访问或客户端实机播放。
 
 ## 内容分组
 
