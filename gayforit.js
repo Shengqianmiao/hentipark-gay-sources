@@ -69,7 +69,7 @@ Park.register({
     const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
     const player=/playvideo\.php\?vkey=([a-zA-Z0-9-]+)/.exec(html);
     if(!title) throw Park.error('PARSE','视频详情解析失败');
-    return {id:String(id),title,url,cover:this.safeUrl(image)||undefined,description:Park.html.text(doc.querySelector('.description,.video-description'))||'',authors:[],chapters:null,singleChapterId:'_'};
+    return {id:String(id),title,url,cover:this.imageUrl(image)||'',description:Park.html.text(doc.querySelector('.description,.video-description'))||'',authors:[],chapters:null,singleChapterId:'_'};
   },
   async webVideo(id) {
     const d=await this.detail(id);
