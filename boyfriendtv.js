@@ -1,8 +1,8 @@
 Park.register({
-  key:'boyfriendtv',name:'BoyFriendTV',version:'0.1.2',minAppVersion:'0.13.6',
+  key:'boyfriendtv',name:'BoyFriendTV',version:'0.1.3',minAppVersion:'0.13.6',
   type:'video',category:'adult',color:'#4D83C6',
   description:'男性向公开视频目录；仅原站允许访客访问的影片，原站网页播放',
-  homepage:'https://www.boyfriendtv.com',domains:['boyfriendtv.com'],
+  homepage:'https://www.boyfriendtv.com',domains:['boyfriendtv.com'], imageHeaders: {Referer: 'https://www.boyfriendtv.com/'},
   network:{mode:'auto'},
   defaultFeed:'latest',feeds:[{key:'latest',label:'最新'}],searchHint:'可搜 gay men、cute twink、pretty bottom、handsome hunk、Asian gay、adult uniform roleplay；只选明确成年演员内容',
   BASE:'https://www.boyfriendtv.com',
@@ -36,7 +36,7 @@ Park.register({
       const title=Park.html.text(a)||Park.html.text(node.querySelector('h2,h3,.title'));
       if(!title) continue;
       const img=node.querySelector('img');
-      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
+      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
       const cover=this.imageUrl(raw||'');
       seen.add(m[1]);
       items.push({id:m[1]+'/'+m[2],title,url:href,cover:cover||''});
