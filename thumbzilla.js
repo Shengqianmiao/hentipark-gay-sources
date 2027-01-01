@@ -9,7 +9,7 @@ Park.register({
     "ru": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "Видео для взрослых: популярное, поиск и MP4 в разных качествах"},
     "ar": {"成人视频，支持热门、搜索和多清晰度 MP4 播放": "فيديوهات البالغين مع قوائم شائعة وبحث وتشغيل MP4 بجودات متعددة"},
   },
-  key: 'thumbzilla', name: 'Thumbzilla', version: '0.0.13', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#FF9900',
+  key: 'thumbzilla', name: 'Thumbzilla', version: '0.0.14', minAppVersion: '0.13.6', type: 'video', category: 'adult', color: '#FF9900',
   description: '成人视频，支持热门、搜索和多清晰度 MP4 播放', homepage: 'https://www.thumbzilla.com',
   domains: ['thumbzilla.com'], language: 'en',
   network: {mode: 'auto', origin: 'https://www.thumbzilla.com', vpnHint: true}, imageHeaders: {Referer: 'https://www.thumbzilla.com/'},
@@ -55,7 +55,7 @@ Park.register({
       const a = card.querySelector('a[data-testid="plw_video_thumbnail_link"]'), img = a?.querySelector('img');
       const u = a && this.siteUrl(a.getAttribute('href')), match = u && /^\/watch\/(\d{1,15})\/$/.exec(u.pathname);
       const title = Park.html.text(card.querySelector('a.video-title-text')) || card.getAttribute('aria-label');
-      const cover = img?.getAttribute('data-src') || img?.getAttribute('src');
+      const cover = img?.getAttribute('data-src') || img?.getAttribute('data-original') || img?.getAttribute('data-lazy-src') || img?.getAttribute('src');
       if (!match || !title || seen.has(match[1])) continue;
       seen.add(match[1]);
       items.push({id: match[1], title, cover: this.coverUrl(cover), coverAspect: 16/9,
