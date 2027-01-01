@@ -203,16 +203,6 @@
       "description": "男性向公开视频目录，访客可访问影片、详情与原站网页播放"
     },
     {
-      "key": "hit-rehyzsazd",
-      "name": "hit.rehyzsazd.cc",
-      "version": "0.1.0",
-      "minAppVersion": "0.13.6",
-      "type": "video",
-      "category": "adult",
-      "file": "hit-rehyzsazd.js",
-      "description": "临时通用网页适配；站点结构未经核实，搜索未启用"
-    },
-    {
       "key": "cam4_men",
       "name": "CAM4 男性直播",
       "version": "0.1.0",
