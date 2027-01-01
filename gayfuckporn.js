@@ -2,7 +2,7 @@ Park.register({
   key:'gayfuckporn',name:'GayFuckPorn',version:'0.1.3',minAppVersion:'0.13.6',
   type:'video',category:'adult',color:'#A94B74',
   description:'GayFuckPorn 男同公开视频目录；跳过标题含年龄/学生身份风险词条，原站网页播放',
-  homepage:'https://www.gayfuckporn.com',domains:['gayfuckporn.com','www.gayfuckporn.com'], imageHeaders: {Referer: 'https://www.gayfuckporn.com/'},
+  homepage:'https://www.gayfuckporn.com',domains:['gayfuckporn.com','www.gayfuckporn.com'], imageHeaders: {Referer: 'https://www.gayfuckporn.com/'}, imageHeaders: {Referer: 'https://www.gayfuckporn.com/'},
   network:{mode:'auto'},
   defaultFeed:'popular',feeds:[{key:'popular',label:'热门'},{key:'newest',label:'最新'}],
   BASE:'https://www.gayfuckporn.com',
