@@ -1,9 +1,9 @@
 Park.register({
-  key: 'gayforit', name: 'GayForIt', version: '0.1.1', minAppVersion: '0.13.6',
+  key: 'gayforit', name: 'GayForIt', version: '0.1.2', minAppVersion: '0.13.6',
   type: 'video', category: 'adult', color: '#7A4BAA',
   description: '男性向免费公开视频目录；原站网页播放，高清会员内容仍由原站限制',
   homepage: 'https://www.gayforit.eu', domains: ['gayforit.eu'], language: 'en',
-  network: {mode: 'auto'}, media: {mode: 'web', scope: 'session', origin: 'https://www.gayforit.eu'},
+  network: {mode: 'auto'}, 
   defaultFeed: 'latest',
   feeds: [{key:'latest',label:'最新'},{key:'popular',label:'热门'}],
   searchHint: '可搜 gay men、cute twink、pretty bottom、handsome hunk、Asian gay、adult uniform roleplay；只选明确成年演员内容',
@@ -11,6 +11,12 @@ Park.register({
   safeUrl(value) {
     const u = Park.url.parse(value, this.BASE);
     return u && Park.url.site(this, u) ? u.href : '';
+  },
+  imageUrl(value) {
+    let u;
+    try { u = new URL(String(value || ''), this.BASE); } catch (_) { return ''; }
+    if (u.protocol !== 'https:') return '';
+    return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '';
   },
   async page(url) {
     const r = await this.http.get(url, {timeout:30000});
@@ -29,9 +35,9 @@ Park.register({
       for(let i=0;i<4&&node.parentElement;i++) node=node.parentElement;
       const img=node.querySelector('img');
       const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
-      const cover=this.safeUrl(raw||'');
+      const cover=this.imageUrl(raw||'');
       seen.add(m[1]);
-      out.push({id:m[1],title,cover:cover||undefined,coverAspect:16/9});
+      out.push({id:m[1],title,cover:cover||'',coverAspect:16/9});
     }
     return out;
   },
