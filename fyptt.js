@@ -9,7 +9,7 @@ Park.register({
     "ru": {"竖屏短视频，支持连续播放和搜索": "Вертикальные видео с непрерывным просмотром и поиском"},
     "ar": {"竖屏短视频，支持连续播放和搜索": "مقاطع عمودية تدعم التشغيل المتواصل والبحث"},
   },
-  key: 'fyptt', name: 'Fyptt', version: '0.0.10', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
+  key: 'fyptt', name: 'Fyptt', version: '0.0.11', minAppVersion: '0.13.6', type: 'video', category: 'shortvideo',
   color: '#F34468', description: '竖屏短视频，支持连续播放和搜索', language: 'en',
   homepage: 'https://fyptt.to/', domains: ['fyptt.to'], network: {mode: 'native', vpnHint: true},
   imageHeaders: {Referer: 'https://fyptt.to/'},
@@ -49,15 +49,19 @@ Park.register({
     if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', '短视频数据解析失败');
     return {doc: Park.html.parse(r.body), url: finalUrl.href};
   },
+  imageUrl(value) {
+    try { const u = new URL(String(value || '').trim(), this.BASE); return u.protocol === 'https:' ? Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '' : ''; } catch (_) { return ''; }
+  },
   cards(doc) {
     const items = [], seen = new Set();
     for (const c of doc.querySelectorAll('.fl-post-grid-post')) {
       const a = c.querySelector('.fl-post-grid-image a'), img = c.querySelector('.fl-post-grid-image img');
-      if (!a || !img) continue;
+      if (!a) continue;
       const u = new URL(a.getAttribute('href') || '', this.BASE), id = /^\/([1-9]\d{0,11})\//.exec(u.pathname)?.[1];
       const title = Park.html.text(c.querySelector('.fl-post-grid-title a')) || a.getAttribute('title');
-      const cover = img.getAttribute('data-src') || img.getAttribute('src');
-      if (!this.siteUrl(u) || !id || !title || !/^https:\/\//.test(cover || '') || seen.has(id)) continue;
+      const rawCover = img && (img.getAttribute('data-src') || img.getAttribute('data-original') || img.getAttribute('data-lazy-src') || img.getAttribute('src'));
+      const cover = this.imageUrl(rawCover || '');
+      if (!this.siteUrl(u) || !id || !title || seen.has(id)) continue;
       seen.add(id);
       items.push({id, title, cover, coverAspect: Number(img.getAttribute('width')) / Number(img.getAttribute('height')) || 9/16,
         url: u.href, uploaded: Park.html.text(c.querySelector('.fl-post-grid-date'))});
