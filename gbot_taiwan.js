@@ -28,9 +28,9 @@ Park.register({
     const out=[],seen=new Set();
     for(const a of doc.querySelectorAll('a[href]')){
       const href=this.safeUrl(a.getAttribute('href')||'');
-      if(!href||!(/\\/album\\//i.test(href))||seen.has(href)) continue;
+      if(!href||!(/\/album\//i.test(href))||seen.has(href)) continue;
       const path=Park.url.parse(href,this.BASE)?.pathname||'';
-      if(/\\/(?:photo|gallery|shop|product|store)(?:\\/|$)/i.test(path)) continue;
+      if(/\/(?:photo|gallery|shop|product|store)(?:\/|$)/i.test(path)) continue;
       const img=a.querySelector('img');
       // 不收录没有封面图的导航文字链接，避免把购买/分类菜单伪装成作品。
       if(!img) continue;
