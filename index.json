@@ -245,7 +245,7 @@
     {
       "key": "gayerdar",
       "name": "Gayerdar 男同成人视频",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
       "category": "adult",
@@ -255,7 +255,7 @@
     {
       "key": "juicy_asia_gv",
       "name": "JUICY ASIA GV",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
       "category": "adult",
@@ -265,7 +265,7 @@
     {
       "key": "gbot_taiwan",
       "name": "G-BOT TAIWAN GV目录",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "minAppVersion": "0.13.6",
       "type": "video",
       "category": "adult",
