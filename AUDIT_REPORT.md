@@ -8,7 +8,8 @@ Audit date: 2027-01-02
 - Active source count: **35**
 - JSON parse: passed
 - Duplicate source keys: none
-- Missing indexed JS files in repository root listing: none
+- Missing indexed JS files: none
+- All 35 indexed JS files fetched individually; each contains `Park.register`, a feed handler, a detail handler and a playback handler (`videos` or `webVideo`). This is a static presence check, not execution of those handlers.
 - This is a repository/index/source-code review. No HentaiPark Android client session was available, so it does **not** prove live reachability or playback on the user's device.
 
 ## Changes made in this pass
