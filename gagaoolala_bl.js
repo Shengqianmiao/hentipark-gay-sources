@@ -2,10 +2,10 @@
 Park.register({
   key: 'gagaoolala_bl',
   name: 'GagaOOLala BL短剧（国际频道）',
-  version: '0.1.0',
+  version: '0.1.1',
   minAppVersion: '0.13.6',
   type: 'video',
-  category: 'shortvideo',
+  category: 'recording',
   color: '#D95B9B',
   description: 'GagaOOLala 官方 LGBTQ/BL 影集、微短剧与公开片段；仅读取公开上传，会员专属内容不收录',
   language: 'en',
