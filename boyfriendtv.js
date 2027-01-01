@@ -1,9 +1,9 @@
 Park.register({
-  key:'boyfriendtv',name:'BoyFriendTV',version:'0.1.1',minAppVersion:'0.13.6',
+  key:'boyfriendtv',name:'BoyFriendTV',version:'0.1.2',minAppVersion:'0.13.6',
   type:'video',category:'adult',color:'#4D83C6',
   description:'男性向公开视频目录；仅原站允许访客访问的影片，原站网页播放',
   homepage:'https://www.boyfriendtv.com',domains:['boyfriendtv.com'],
-  network:{mode:'auto'},media:{mode:'web',origin:'https://www.boyfriendtv.com'},
+  network:{mode:'auto'},
   defaultFeed:'latest',feeds:[{key:'latest',label:'最新'}],searchHint:'可搜 gay men、cute twink、pretty bottom、handsome hunk、Asian gay、adult uniform roleplay；只选明确成年演员内容',
   BASE:'https://www.boyfriendtv.com',
   safeUrl(value){
@@ -31,9 +31,9 @@ Park.register({
       if(!title) continue;
       const img=node.querySelector('img');
       const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
-      const cover=this.safeUrl(raw||'');
+      const cover=this.imageUrl(raw||'');
       seen.add(m[1]);
-      items.push({id:m[1]+'/'+m[2],title,url:href,cover:cover||undefined});
+      items.push({id:m[1]+'/'+m[2],title,url:href,cover:cover||''});
     }
     return items;
   },
@@ -68,7 +68,7 @@ Park.register({
     if(/this video is locked|members only|login to watch|sign in to watch/i.test(text))
       throw Park.error('UNSUPPORTED','原站要求登录或会员权限，此内容不作为免费影片提供');
     const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
-    return {id:String(id),title,url,cover:this.safeUrl(image||'')||undefined,singleChapterId:'_'};
+    return {id:String(id),title,url,cover:this.imageUrl(image||'')||'',singleChapterId:'_'};
   },
   async webVideo(id){
     const d=await this.detail(id);
