@@ -28,11 +28,15 @@ Park.register({
     const out=[],seen=new Set();
     for(const a of doc.querySelectorAll('a[href]')){
       const href=this.safeUrl(a.getAttribute('href')||'');
-      if(!href||!(/\/album\//i.test(href))||seen.has(href)) continue;
-      const title=Park.html.text(a)||Park.html.text(a.querySelector('img')?.getAttribute('alt')||'');
-      if(!title) continue;
+      if(!href||!(/\\/album\\//i.test(href))||seen.has(href)) continue;
+      const path=Park.url.parse(href,this.BASE)?.pathname||'';
+      if(/\\/(?:photo|gallery|shop|product|store)(?:\\/|$)/i.test(path)) continue;
       const img=a.querySelector('img');
-      const cover=img?this.imageUrl(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src')||''):'';
+      // 不收录没有封面图的导航文字链接，避免把购买/分类菜单伪装成作品。
+      if(!img) continue;
+      const title=(Park.html.text(a)||img.getAttribute('alt')||img.getAttribute('title')||'').trim();
+      if(!title||/写真|相片|photo|gallery|商品|購買|purchase|shop|store/i.test(title)) continue;
+      const cover=this.imageUrl(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src')||'');
       seen.add(href); out.push({id:href,title,url:href,cover:cover||'',coverAspect:16/9});
     }
     return out;
@@ -51,7 +55,7 @@ Park.register({
     const cover=this.safeUrl(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')||'');
     const body=Park.html.text(doc.body);
     const price=(body.match(/售價\s*NT\$?\s*[\d,]+/)||[])[0]||'付费购买为主';
-    return {id:url,title,url,cover:cover||'',subtitle:price+'；部分页面可能有免费预览',chapters:null,singleChapterId:'_'};
+    return {id:url,title,url,cover:cover||'',subtitle:price+'；此源仅提供原站目录/预览入口，不代表免费完整影片',chapters:null,singleChapterId:'_'};
   },
   async webVideo(id){
     const d=await this.detail(id);
