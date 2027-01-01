@@ -1,5 +1,5 @@
 Park.register({
-  key:'xnxx_gay',name:'XNXX Gay',version: '0.1.5',minAppVersion:'0.13.6',
+  key:'xnxx_gay',name:'XNXX Gay',version: '0.1.6',minAppVersion:'0.13.6',
   type:'video',category:'adult',color:'#E0A12E',
   description:'XNXX Gay 分类免费视频目录；跳过标题含年龄/学生身份风险词条，原站网页播放',
   homepage:'https://www.xnxx.com/gay',domains:['xnxx.com','www.xnxx.com','xnxx-cdn.com'], imageHeaders: {Referer: 'https://www.xnxx.com/'},
@@ -26,21 +26,43 @@ Park.register({
   },
   cards(doc){
     const out=[],seen=new Set();
-    for(const a of doc.querySelectorAll('.mozaique a[href*="/video-"],a[href*="/video-"]')){
+    // XNXX 同时存在旧版 .mozaique 和新版 .video-listing.mozaique 页面结构。
+    // 以视频链接为准，不依赖某一种卡片外层 DOM。
+    const anchors=doc.querySelectorAll('.mozaique a[href*="/video-"],.video-listing a[href*="/video-"],.thumb-block a[href*="/video-"],a[href*="/video-"]');
+    for(const a of anchors){
       const href=this.safeUrl(a.getAttribute('href')||'');
       if(!href) continue;
-      const path=new URL(href).pathname;
-      const m=/^\/video-([A-Za-z0-9]+)(?:\/([^/]+))?\/?$/.exec(path);
+      let path;
+      try { path=new URL(href).pathname; } catch (_) { continue; }
+      const m=/^\\/video-([A-Za-z0-9]+)(?:\\/([^/]+))?\\/?$/.exec(path);
       if(!m||seen.has(m[1])) continue;
-      let node=a;
-      for(let i=0;i<5&&node.parentElement;i++) node=node.parentElement;
-      const title=Park.html.text(a)||Park.html.text(node.querySelector('p,h2,h3,.title'));
-      if(!title||!this.adultTitle(title)) continue;
+
+      // 优先定位最近的视频卡片，避免固定向上五层时取到整页标题或广告容器。
+      let node=null;
+      if(typeof a.closest==='function'){
+        node=a.closest('.thumb-block,[id^="video_"],[id^="video-thumb-"],.video-listing > div');
+      }
+      if(!node){
+        node=a;
+        for(let i=0;i<6&&node.parentElement;i++) node=node.parentElement;
+      }
+      if(node.classList&&node.classList.contains('thumb-cat')) continue;
+
       const img=node.querySelector('img');
-      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
+      const titleNode=node.querySelector('.thumb-under p.title,.thumb-inside p.title,.thumb-under .title,.thumb-inside .title,.title,h2,h3');
+      const title=
+        Park.html.text(a)||
+        a.getAttribute('title')||
+        (img&&(img.getAttribute('alt')||img.getAttribute('title')))||
+        (titleNode&&Park.html.text(titleNode))||
+        (node.getAttribute&&node.getAttribute('data-title'))||
+        '';
+      if(!title||!this.adultTitle(title)) continue;
+
+      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('data-thumb')||img.getAttribute('src'));
       const cover=this.imageUrl(raw||'');
       seen.add(m[1]);
-      out.push({id:m[1]+(m[2]?'/'+m[2]:''),title,url:href,cover:cover||'',coverAspect:16/9});
+      out.push({id:m[1]+(m[2]?'/'+m[2]:''),title:String(title).trim(),url:href,cover:cover||'',coverAspect:16/9});
     }
     return out;
   },
