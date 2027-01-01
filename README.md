@@ -87,3 +87,30 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 - **XNXX Gay**（`xnxx_gay.js`）：按 XNXX 视频路径与 `.mozaique` 卡片结构实现 Gay 分类、搜索、详情和原站网页播放；分类页和分页仍需在 HentaiPark 客户端实测。
 - 两个源已登记在 `index.json`。原站网页播放，不提取付费媒体直链；标题过滤不能替代对演员年龄的判断，也不保证所有影片免费完整播放。
 - Gay Male Tube 与 GayBoysTube 暂未发布规则：前者的条目会跳转到不统一的第三方站点，后者目前重定向到 GayPornTube，但目标页结构无法读取。详细原因见 [候选网站与规则状态](./CANDIDATE_SITES.md)。
+
+
+## 新增：男同 / BL 短剧官方频道规则
+
+本轮新增 7 个独立规则，均通过 YouTube 官方 Atom RSS 获取公开上传，使用 YouTube 原站播放器，不抓取第三方搬运或付费媒体直链：
+
+| 规则 | 官方频道 | 内容定位 |
+|---|---|---|
+| `strongberry_bl` | STRONGBERRY | 韩国男男 BL 网剧、短剧与剧集片段 |
+| `oxin_bl` | Oxin Films | 菲律宾 BL 系列、迷你剧与公开剧集 |
+| `dearstraight_bl` | Dear Straight People | 新加坡 Gay/BL 网剧、短片 |
+| `gagaoolala_bl` | GagaOOLala 国际频道 | 亚洲 LGBTQ/BL 系列、微短剧与片段 |
+| `gagaoolala_zh` | GagaOOLala 华语频道 | 华语男同/BL 系列、短剧与片段 |
+| `mandee_bl` | Mandee Channel | 泰国 DMD / BL 系列与剧集 |
+| `memindy_bl` | MeMindY Official | 泰国男男 BL 系列与公开剧集 |
+
+这些是官方频道规则，不代表频道内每条上传都是完整短剧；RSS 只显示 YouTube 最近公开上传，标题过滤会漏掉标题没有 BL 关键词的作品。YouTube 会员专属内容不会被 RSS 收录。公开上传通常可免费观看，但频道/剧集也可能有会员剪辑、地区限制或其他平台付费版本。GagaOOLala 官方免费页同时列出完全免费、部分免费和仅首集免费作品，请以页面标记为准。
+
+更多说明见官方频道与免费目录：
+- [STRONGBERRY](https://www.youtube.com/@StrongberryKr)
+- [Oxin Films](https://www.youtube.com/@OXINFILMS)
+- [Dear Straight People](https://www.youtube.com/@DearStraightPeople)
+- [GagaOOLala 免费目录](https://www.gagaoolala.com/en/free)
+- [Mandee Channel](https://www.youtube.com/@MandeeWork)
+- [MeMindY Official](https://www.youtube.com/@MeMindYOfficial)
+
+规则已写入 `index.json`，共 37 条源；代码已提交并回读检查，尚未在 HentaiPark 客户端实机验证 RSS 列表与播放。
