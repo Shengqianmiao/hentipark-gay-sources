@@ -39,7 +39,7 @@ Park.register({
       const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
       const cover=this.imageUrl(raw||'');
       seen.add(href);
-      out.push({id:href,title,url:href,cover:cover&&/^https:$/.test(cover.protocol)?cover.href:undefined,coverAspect:16/9});
+      out.push({id:href,title,url:href,cover:cover||'',coverAspect:16/9});
     }
     return out;
   },
