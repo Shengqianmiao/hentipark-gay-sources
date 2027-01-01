@@ -1,10 +1,10 @@
 /* Gayerdar：男同成人短剧/视频目录；按原站标注 Free/Coin/VIP/SVIP，网页播放。 */
 Park.register({
-  key:'gayerdar', name:'Gayerdar 男同成人视频', version:'0.1.1', minAppVersion:'0.13.6',
+  key:'gayerdar', name:'Gayerdar 男同成人视频', version:'0.1.2', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#8C4CCB',
   description:'18+ 男同性恋成人视频与短剧目录；部分单集免费，其余 Coin/VIP/SVIP 付费，播放回原站',
   language:'zh', homepage:'https://gayerdar.com/en-US', domains:['gayerdar.com','shorts.gayerdar.com'],
-  network:{mode:'auto'}, media:{mode:'web',scope:'session',origin:'https://gayerdar.com'},
+  network:{mode:'auto'}, 
   defaultFeed:'latest', feeds:[{key:'latest',label:'最新成人内容'}],
   BASE:'https://gayerdar.com/en-US',
   safeUrl(value){
@@ -26,8 +26,8 @@ Park.register({
       const title=Park.html.text(a)||Park.html.text(a.querySelector('img')?.getAttribute('alt')||'');
       if(!title||/watch now|view all|videos|models/i.test(title)) continue;
       const img=a.querySelector('img');
-      const cover=img?this.safeUrl(img.getAttribute('data-src')||img.getAttribute('src')||''):'';
-      seen.add(href); out.push({id:href,title,url:href,cover:cover||undefined,coverAspect:16/9});
+      const cover=img?this.imageUrl(img.getAttribute('data-src')||img.getAttribute('src')||''):'';
+      seen.add(href); out.push({id:href,title,url:href,cover:cover||'',coverAspect:16/9});
     }
     return out;
   },
@@ -44,10 +44,10 @@ Park.register({
     const title=Park.html.text(doc.querySelector('h1'))||Park.html.text(doc.title);
     if(!title) throw Park.error('PARSE','无法识别作品标题');
     const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content')||'';
-    const cover=this.safeUrl(image);
+    const cover=this.imageUrl(image);
     const body=Park.html.text(doc.body);
     const access=/\bFree\b/i.test(body)?'含免费单集；其他单集可能需 Coin/VIP/SVIP':'原站可能要求 Coin/VIP/SVIP 解锁';
-    return {id:url,title,url,cover:cover||undefined,subtitle:access,chapters:null,singleChapterId:'_'};
+    return {id:url,title,url,cover:cover||'',subtitle:access,chapters:null,singleChapterId:'_'};
   },
   async webVideo(id){
     const d=await this.detail(id);
