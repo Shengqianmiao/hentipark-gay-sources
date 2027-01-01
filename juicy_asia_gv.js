@@ -3,7 +3,7 @@ Park.register({
   key:'juicy_asia_gv', name:'JUICY ASIA GV', version:'0.1.3', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#D84B75',
   description:'台湾华语男同成人影音平台；官方说明作品收费，官网可见预告/片段，完整影片可能付费',
-  language:'zh', homepage:'https://juicycc.com/', domains:['juicycc.com','cdn.juicycc.com'], imageHeaders: {Referer: 'https://juicycc.com/'},
+  language:'zh', homepage:'https://juicycc.com/', domains:['juicycc.com','cdn.juicycc.com'], imageHeaders: {Referer: 'https://juicycc.com/'}, imageHeaders: {Referer: 'https://juicycc.com/'},
   network:{mode:'auto'}, 
   defaultFeed:'latest', feeds:[{key:'latest',label:'最新上片'}],
   BASE:'https://juicycc.com/',
