@@ -58,7 +58,7 @@ Park.register({
   async detail(id){
     const m=/^([A-Za-z0-9]+)(?:\/([A-Za-z0-9_-]{1,180}))?$/.exec(String(id||''));
     if(!m) throw Park.error('NOT_FOUND','视频编号无效');
-    const url=this.BASE+'/video-'+m[1]+'-'+(m[2]||'')+'/';
+    const url=this.BASE+'/video-'+m[1]+'/'+(m[2]||'')+'/';
     const doc=await this.load(url);
     const title=Park.html.text(doc.querySelector('h1'))||Park.html.text(doc.querySelector('meta[property="og:title"]')?.getAttribute('content'));
     if(!title||!this.adultTitle(title)) throw Park.error('UNSUPPORTED','标题存在年龄或学生身份歧义，已跳过');
