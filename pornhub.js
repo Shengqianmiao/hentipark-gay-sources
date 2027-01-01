@@ -9,7 +9,7 @@ Park.register({
     "ru": {"成人视频播放数据解析失败": "Не удалось разобрать данные воспроизведения видео для взрослых", "综合成人视频，支持推荐、搜索和多清晰度播放": "Видео для взрослых с рекомендациями, поиском и выбором качества"},
     "ar": {"成人视频播放数据解析失败": "تعذر تحليل بيانات تشغيل الفيديو للبالغين", "综合成人视频，支持推荐、搜索和多清晰度播放": "فيديوهات للبالغين مع توصيات وبحث وخيارات جودة متعددة"},
   },
-  key: 'pornhub', name: 'Pornhub', version: '0.0.19', minAppVersion: '0.13.6', type: 'video', category: 'adult',
+  key: 'pornhub', name: 'Pornhub', version: '0.0.20', minAppVersion: '0.13.6', type: 'video', category: 'adult',
   color: '#FF9900', description: '综合成人视频，支持推荐、搜索和多清晰度播放',
   homepage: 'https://www.pornhub.com', domains: ['pornhub.com'], language: 'en',
   network: {mode: 'auto', origin: 'https://www.pornhub.com', vpnHint: true},
@@ -35,6 +35,11 @@ Park.register({
     if (!/^[a-z0-9]{5,64}$/.test(value)) throw Park.error('NOT_FOUND', '影片编号无效');
     return value;
   },
+  imageUrl(value) {
+    let u; try { u = new URL(String(value || ''), this.BASE); } catch (_) { return ''; }
+    if (u.protocol !== 'https:') return '';
+    return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '';
+  },
   siteUrl(value) { return !!Park.url.site(this, value); },
   pageUrl(value, kind) {
     let u;
@@ -50,13 +55,13 @@ Park.register({
     if (r.body.length > 4 * 1024 * 1024) throw Park.error('PARSE', '影片页面过大');
     return {html: r.body, doc: Park.html.parse(r.body), url: finalUrl.href};
   },
-  cards(doc, {requireCover = true} = {}) {
+  cards(doc, {requireCover = false} = {}) {
     const items = [], seen = new Set();
     for (const c of doc.querySelectorAll('li[data-video-vkey]')) {
       const a = c.querySelector('.title a[href]') || c.querySelector('a[href*="view_video.php"]'), img = c.querySelector('img');
       const m = a && /(?:\?|&)viewkey=([a-z0-9]{5,64})(?:&|$)/.exec(a.getAttribute('href') || '');
       const title = Park.html.text(a), cover = img && (img.getAttribute('data-image') || img.getAttribute('src'));
-      const image = /^https:\/\//.test(cover || '') ? cover : undefined;
+      const image = this.imageUrl(cover || '');
       if (!m || !title || (requireCover && !image) || seen.has(m[1])) continue;
       seen.add(m[1]); items.push({id: m[1], title, cover: image, coverAspect: 16/9, duration: Park.html.text(c.querySelector('.duration')),
         views: Park.utils.parseCount(Park.html.text(c.querySelector('.views var, .videoViews'))), uploader: Park.html.text(c.querySelector('.usernameWrap a, .uploaderLink'))});
@@ -223,7 +228,7 @@ Park.register({
     const {doc, url} = await this.getPage(this.BASE + '/view_video.php?viewkey=' + id);
     const title = Park.html.text(doc.querySelector('h1.title')) || doc.querySelector('meta[property="og:title"]')?.getAttribute('content');
     const cover = doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
-    if (!title || !cover) throw Park.error('PARSE', '成人视频详情解析失败');
+    if (!title) throw Park.error('PARSE', '成人视频详情解析失败');
     const tags = [], seen = new Set();
     for (const a of doc.querySelectorAll('.video-detailed-info a[href*="/video/search"], .abovePlayerButtons a[href*="/video/search"]')) {
       const u = new URL(a.getAttribute('href'), this.BASE), keyword = u.searchParams.get('search'), name = Park.html.text(a);
@@ -231,7 +236,7 @@ Park.register({
     }
     const author = doc.querySelector('.userInfoContainer .usernameWrapper a[href], .userRow .usernameWrap a[href], .video-info-row .usernameWrap a[href]');
     const authorUrl = author && Park.url.site(this, author.getAttribute('href'));
-    return {id, title, cover, coverAspect: 16/9, url, description: Park.html.text(doc.querySelector('.videoDescription')),
+    return {id, title, cover: this.imageUrl(cover || ''), coverAspect: 16/9, url, description: Park.html.text(doc.querySelector('.videoDescription')),
       authors: [Park.html.text(author)].filter(Boolean),
       ...(authorUrl && /^\/(?:channels|model|pornstar|users)\/[a-z0-9_-]+\/?$/i.test(authorUrl.pathname) ? {authorSearch: {url: authorUrl.href}} : {}),
       tags: tags.length ? [{namespace: 'tag', label: '标签', tags}] : [], related: this.cards(doc).filter(i => i.id !== id)};
