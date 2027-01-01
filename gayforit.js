@@ -1,5 +1,5 @@
 Park.register({
-  key: 'gayforit', name: 'GayForIt', version: '0.1.2', minAppVersion: '0.13.6',
+  key: 'gayforit', name: 'GayForIt', version: '0.1.3', minAppVersion: '0.13.6',
   type: 'video', category: 'adult', color: '#7A4BAA',
   description: '男性向免费公开视频目录；原站网页播放，高清会员内容仍由原站限制',
   homepage: 'https://www.gayforit.eu', domains: ['gayforit.eu'], language: 'en',
@@ -34,7 +34,7 @@ Park.register({
       let node=a;
       for(let i=0;i<4&&node.parentElement;i++) node=node.parentElement;
       const img=node.querySelector('img');
-      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
+      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src'));
       const cover=this.imageUrl(raw||'');
       seen.add(m[1]);
       out.push({id:m[1],title,cover:cover||'',coverAspect:16/9});
