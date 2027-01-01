@@ -74,3 +74,8 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 - **JUICY ASIA GV**（`juicy_asia_gv.js`）：台湾华语男同成人影音平台。官方站有最新上片入口；公开资料说明官网提供预告/片段，完整影片收费。规则尝试解析公开作品链接，播放回原站。
 - **G-BOT TAIWAN**（`gbot_taiwan.js`）：GV 成人作品目录导航，商品以付费购买为主，部分商品页有免费预览。不是免费完整片源；个别合辑可能包含异性场景，浏览时需按作品内容自行筛选。
 - 三个规则均为原站网页播放，不抓取付费媒体直链，不绕过会员、付费或年龄验证。已提交代码和订阅索引，但尚未在 HentaiPark 客户端实机验证；JUICY/G-BOT 的列表解析尤其需要客户端回归测试。
+
+
+## 新发现的候选网站（待验证）
+
+本次搜索发现的 Gay Male Tube、GayFuckPorn、GayBoysTube 和 XNXX（Gay 分类）已统一登记在 [候选网站目录](./CANDIDATE_SITES.md)。这些站点目前**没有被冒充成可用规则**：其中两个存在聚合跳转/年龄含糊内容问题，另两个尚未完成当前页面结构和播放流程验证。通过验证后再加入 `index.json`。
