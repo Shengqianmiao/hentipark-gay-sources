@@ -1,0 +1,52 @@
+/* JUICY ASIA GV：官方男同成人影音目录；网页播放/预告以原站为准。 */
+Park.register({
+  key:'juicy_asia_gv', name:'JUICY ASIA GV', version:'0.1.0', minAppVersion:'0.13.6',
+  type:'video', category:'adult', color:'#D84B75',
+  description:'台湾华语男同成人影音平台；官方说明作品收费，官网可见预告/片段，完整影片可能付费',
+  language:'zh', homepage:'https://juicycc.com/', domains:['juicycc.com','cdn.juicycc.com'],
+  network:{mode:'auto'}, media:{mode:'web',scope:'session',origin:'https://juicycc.com'},
+  defaultFeed:'latest', feeds:[{key:'latest',label:'最新上片'}],
+  BASE:'https://juicycc.com/',
+  safeUrl(value){
+    const u=Park.url.parse(value,this.BASE);
+    return u&&['juicycc.com','cdn.juicycc.com'].includes(u.hostname)&&u.protocol==='https:'?u.href:'';
+  },
+  async page(url){
+    const r=await this.http.get(url,{timeout:30000});
+    if(!r.ok) throw Park.error('HTTP','JUICY 页面请求失败',{status:r.status});
+    return {doc:Park.html.parse(r.body),url:Park.url.response(this,r,url).href};
+  },
+  cards(doc){
+    const out=[],seen=new Set();
+    for(const a of doc.querySelectorAll('a[href]')){
+      const href=this.safeUrl(a.getAttribute('href')||'');
+      if(!href||href==='https://juicycc.com/'||seen.has(href)) continue;
+      const path=Park.url.parse(href,this.BASE)?.pathname||'';
+      if(!/(video|watch|movie|detail|play|product|film)/i.test(path)) continue;
+      const title=Park.html.text(a)||Park.html.text(a.querySelector('img')?.getAttribute('alt')||'');
+      if(!title||/about|privacy|terms|faq|login|register|more/i.test(title)) continue;
+      const img=a.querySelector('img');
+      const cover=img?this.safeUrl(img.getAttribute('data-src')||img.getAttribute('src')||''):'';
+      seen.add(href); out.push({id:href,title,url:href,cover:cover||undefined,coverAspect:16/9});
+    }
+    return out;
+  },
+  async feed(key,req={}){
+    if(key!=='latest') throw Park.error('CONFIG','未知栏目');
+    const {doc}=await this.page(req.cursor||this.BASE);
+    return {items:this.cards(doc),page:req.page||1,hasNext:false};
+  },
+  async detail(id){
+    const url=this.safeUrl(String(id||''));
+    if(!url) throw Park.error('NOT_FOUND','作品地址无效');
+    const {doc}=await this.page(url);
+    const title=Park.html.text(doc.querySelector('h1'))||Park.html.text(doc.querySelector('meta[property="og:title"]')?.getAttribute('content'))||Park.html.text(doc.title);
+    if(!title) throw Park.error('PARSE','无法识别作品标题');
+    const cover=this.safeUrl(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')||'');
+    return {id:url,title,url,cover:cover||undefined,subtitle:'官网可见预告/片段；完整影片收费状态以原站为准',chapters:null,singleChapterId:'_'};
+  },
+  async webVideo(id){
+    const d=await this.detail(id);
+    return {url:d.url,navigationDomains:['juicycc.com','cdn.juicycc.com'],frameDomains:['juicycc.com','cdn.juicycc.com']};
+  }
+});
