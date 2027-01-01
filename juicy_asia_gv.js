@@ -1,10 +1,10 @@
 /* JUICY ASIA GV：官方男同成人影音目录；网页播放/预告以原站为准。 */
 Park.register({
-  key:'juicy_asia_gv', name:'JUICY ASIA GV', version:'0.1.1', minAppVersion:'0.13.6',
+  key:'juicy_asia_gv', name:'JUICY ASIA GV', version:'0.1.2', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#D84B75',
   description:'台湾华语男同成人影音平台；官方说明作品收费，官网可见预告/片段，完整影片可能付费',
   language:'zh', homepage:'https://juicycc.com/', domains:['juicycc.com','cdn.juicycc.com'],
-  network:{mode:'auto'}, media:{mode:'web',scope:'session',origin:'https://juicycc.com'},
+  network:{mode:'auto'}, 
   defaultFeed:'latest', feeds:[{key:'latest',label:'最新上片'}],
   BASE:'https://juicycc.com/',
   safeUrl(value){
@@ -28,8 +28,8 @@ Park.register({
       const title=Park.html.text(a)||Park.html.text(a.querySelector('img')?.getAttribute('alt')||'');
       if(!title||/about|privacy|terms|faq|login|register|more/i.test(title)) continue;
       const img=a.querySelector('img');
-      const cover=img?this.safeUrl(img.getAttribute('data-src')||img.getAttribute('src')||''):'';
-      seen.add(href); out.push({id:href,title,url:href,cover:cover||undefined,coverAspect:16/9});
+      const cover=img?this.imageUrl(img.getAttribute('data-src')||img.getAttribute('src')||''):'';
+      seen.add(href); out.push({id:href,title,url:href,cover:cover||'',coverAspect:16/9});
     }
     return out;
   },
@@ -45,7 +45,7 @@ Park.register({
     const title=Park.html.text(doc.querySelector('h1'))||Park.html.text(doc.querySelector('meta[property="og:title"]')?.getAttribute('content'))||Park.html.text(doc.title);
     if(!title) throw Park.error('PARSE','无法识别作品标题');
     const cover=this.safeUrl(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')||'');
-    return {id:url,title,url,cover:cover||undefined,subtitle:'官网可见预告/片段；完整影片收费状态以原站为准',chapters:null,singleChapterId:'_'};
+    return {id:url,title,url,cover:cover||'',subtitle:'官网可见预告/片段；完整影片收费状态以原站为准',chapters:null,singleChapterId:'_'};
   },
   async webVideo(id){
     const d=await this.detail(id);
