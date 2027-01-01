@@ -1,46 +1,51 @@
-# 仓库结构与客户端兼容性复核
+# HentaiPark 源仓库复核报告
 
 复核日期：2027-01-02
 
-## 整理原则
+## 本轮范围
 
-1. 一个网站 = 一个独立 JS 文件。
-2. 一个 JS 文件只注册一个 `Park.register({...})` 站点，不聚合其他网站。
-3. `index.json` 中一个 source 条目只引用一个 JS 文件。
-4. `type` 和 `category` 必须使用 HentaiPark 官方 SOURCE_API 支持的值。
-5. 只提供原站网页播放器的源实现 `webVideo`，不伪造 `videos` 或媒体直链。
-6. YouTube 相关源不纳入本仓库，已从索引及文件目录移除。
+仓库当前索引包含 26 条非 YouTube 源。每个索引条目对应一个独立 JavaScript 文件；没有把多个网站合并成同一规则。YouTube 频道 / RSS 源已从索引和文件目录移除。
 
-## 本轮复核与修复
+## 静态检查结果
 
-- 保留 26 条非 YouTube 独立规则，每条索引记录对应一个 JS 文件。
-- 逐个静态复核 26 个 JS 文件：每个文件仅有一个 `Park.register`，注册 key 与源文件用途对应。
-- 修复 11 个男同网站源中无效的 `media.mode: 'web'`。官方只接受 `native` / `browser`；这些只使用网页播放器的源现改为仅声明 `webVideo`，移除无效 media 配置。
-- 修复封面 CDN 域名误过滤：列表与详情封面使用公网 HTTPS 图片 URL 校验，不再要求图片 CDN 必须属于站点主域。
-- 为男同站点封面请求补充原站 Referer，并扩展懒加载图片属性读取（`data-src`、`data-original`、`data-lazy-src`、`src`）。
-- 修复缺少封面时返回 `undefined` 的情况，统一回退为空字符串，不因缺图丢弃作品。
-- 修复 Erodrama 列表封面把已解析字符串当 URL 对象读取 `protocol`，导致封面始终为空的问题。
-- 修复 Pornhub 列表对无封面条目的错误过滤，以及详情必须有封面才算解析成功的问题。
-- 修复 XVideos 封面 CDN URL 的校验方式，并允许缺图作品继续显示。
-- 修复 Fyptt 详情因缺少封面而被误判为详情解析失败的问题。
-- 对修改过的源提升版本号，并同步更新 `index.json`。
+逐一读取索引对应的 26 个 JS 文件，并核对：
 
-## 静态检查项目
+- `index.json` 可解析为合法 JSON。
+- 每个索引 key 唯一，文件路径唯一。
+- 每个引用的 JS 文件均存在。
+- 每个 JS 文件只有一个 `Park.register(...)`。
+- 脚本注册的 `key`、`version`、`type`、`category` 与索引一致。
+- `type` / `category` 均使用 HentaiPark 官方允许值。
+- 未发现 `media.mode: 'web'` 这类不受支持的媒体模式。
+- 未发现重复的 `imageHeaders` 属性。
+- 未发现 YouTube 域名或 YouTube 频道源残留。
+- 代码中未发现因列表封面为空就直接丢弃作品的条件；缺少封面应回传空字符串，让客户端显示占位样式。
 
-- `index.json` 是合法 JSON。
-- source key 唯一，source file 唯一。
-- 每个 source 的 `file` 对应仓库内现存 JS 文件。
-- JS 文件中的 `Park.register` 数量为 1，且注册 key 与索引 key 一致。
-- `type` 与 `category` 使用客户端允许值。
-- 不存在 `media.mode: 'web'` 这种无效枚举。
-- 列表与详情封面缺失时使用空字符串，不因封面为空而丢弃作品。
+## 本轮封面与识别修复
 
-## 尚未完成的在线验证
+以下源已更新脚本版本，并同步更新索引版本：
 
-本次已完成源码静态复核与代码修复，但**没有对全部 26 个网站逐一完成真实 HTTP 请求、封面图片解码和 Android 手机实机播放测试**。因此不能把静态通过说成 26 个站点均已在线可用。网站可能改版、封锁请求、要求登录 / 年龄确认 / 付费，或使用临时 CDN。封面 URL 返回 HTTP 200 也不代表图片有效，最终仍需实际解码确认。
+- **XVideos**：不再因封面 URL 不是绝对 HTTPS 字符串而跳过作品；支持相对封面地址及更多懒加载属性，并统一规范化封面 URL。
+- **91视频**：封面缺失不再导致列表作品被过滤，详情也不再仅因封面为空而解析失败。
+- **肉视频（rou.video）**：API 列表作品不再必须带封面才能显示；网页卡片支持更多懒加载属性，详情无封面时仍保留作品。
+- **RedGifs**：API 返回有效作品但没有缩略图时，仍保留作品记录，封面留空。
+- **Fyptt**：列表允许没有图片元素的作品进入结果，封面可留空；相对图片地址会规范化，避免图片缺失影响条目识别。
+- **iXXX**：列表和详情统一返回规范化后的封面 URL，而不是未经处理的原始属性值。
+- **Pornhub、SpankBang、Thumbzilla、Rule34Video、iXXX、TubeSafari**：扩展封面提取，兼容更多常见懒加载图片属性。
+- **GayForFans、BoyFriendTV、Gayerdar、JUICY ASIA、G-BOT TAIWAN、GayFuckPorn、XNXX Gay**：清理重复的 `imageHeaders` 声明，保留单一正确 Referer 配置。
 
-若客户端仍出现空目录或封面空白，需要结合具体源名称、页面 / 作品链接、客户端错误日志继续定位。不要用占位图或虚构媒体地址掩盖解析失败。
+## 在线抽查情况
+
+本轮通过公开网页访问抽查了部分源站首页，确认有些站点当前可以返回目录内容，有些会先显示年龄确认页或要求 JavaScript / 浏览器会话。抽查结果不等于对 26 个源逐个执行了客户端插件请求。
+
+## 仍需实机验证的事项
+
+**本报告不声称 26 个站点的每张封面都已在 Android 客户端成功解码，也不声称 26 个站点都已通过真实播放测试。** 目前完成的是源码静态检查、封面提取逻辑修复，以及部分站点首页的在线抽查。
+
+HentaiPark 官方接口指出，封面 CDN 可能更换主机；图片 URL 应按公网 HTTPS 规则验证，不应把图片 CDN 限制为站点主域。即使图片请求返回 HTTP 200，也必须实际解码才能证明封面有效。
+
+如果客户端仍有单个源识别失败或封面空白，需要用客户端的实际请求结果进一步确认：是站点改版、HTML 结构变化、图片 CDN、防盗链、年龄确认、网络阻断，还是客户端图片解码问题。不要用虚构图片地址或占位媒体伪装成修复成功。
 
 ## 官方协议
 
-客户端插件接口以 [HentaiPark SOURCE_API.md](https://github.com/twobirdsfly/Hentai-Park/blob/main/docs/SOURCE_API.md) 为准。封面图片只要求公网 HTTPS，不应按 CDN 主机名过滤；只提供网页播放器的源使用 `webVideo`，不声明无效的 media mode。
+插件行为以 [HentaiPark 官方 SOURCE_API](https://github.com/twobirdsfly/Hentai-Park/blob/main/docs/SOURCE_API.md) 为准。尤其是列表作品字段、图片 URL 校验、`imageHeaders`、`imageNetwork` 与 `media` 权限。
