@@ -12,7 +12,7 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 
 - 综合成人视频：Pornhub、XVideos、xHamster、SpankBang、Eporner、Thumbzilla、91视频、iXXX、TubeSafari、肉视频。
 - 动画/创作视频：Rule34Video、Iwara。
-- 短视频：RedGifs、Tik.porn、Fyptt。
+- 短视频：RedGifs、Tik.porn、Fyptt、小蓝视频（YouTube公开频道）。
 
 这些站点可能提供 Gay / 男性向标签或搜索结果，但平台本身并非都为男同专站。**不要把本列表理解为 Gay-only 视频源。**
 
@@ -47,3 +47,11 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 
 
 - **SOOP 男性直播**（`soop_men.js`）：使用 SOOP 原站 `남캠` 男性主播标签搜索，并仅保留公开、非密码、非订阅房间；不是 Gay 身份认证，男性主播不一定是同性恋。需要在客户端验证实时列表和播放。
+
+
+## 新增：中文小蓝短视频
+
+- **小蓝视频（YouTube公开频道）**（`xiaolan_gay_shorts.js`）：订阅小蓝视频公开 YouTube 频道 RSS，收录频道公开发布的短片；可见内容包含 BL、双男主、同志主题推荐和日常短片。使用 YouTube 原站网页播放器，不提取或伪造媒体直链。
+- **免费标记**：频道公开公开视频可免费观看（可能有平台广告或地区限制）；不代表频道内所有关联内容、外链或会员内容均免费。
+- 该频道内容并非全部成人内容，也并非每条视频都属于男同题材；插件不会把普通内容伪标成 Gay 专属。
+- 搜同视频、男同网及若干“小蓝TV/GTV”同名站目前能检索到宣传页，但本次看到的页面没有可解析的真实视频条目/播放器地址，因此暂不把空页面包装成可用规则。后续发现实际公开视频列表或真实播放页后，再补成独立规则。
