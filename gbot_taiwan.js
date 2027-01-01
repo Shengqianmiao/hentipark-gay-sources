@@ -1,10 +1,10 @@
 /* G-BOT TAIWAN：GV 成人作品目录导航；商品/预览网页回原站，不解析付费媒体。 */
 Park.register({
-  key:'gbot_taiwan', name:'G-BOT TAIWAN GV目录', version:'0.1.1', minAppVersion:'0.13.6',
+  key:'gbot_taiwan', name:'G-BOT TAIWAN GV目录', version:'0.1.2', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#B94B54',
   description:'日本/台湾 GV 成人作品目录；商品以付费购买为主，部分页面提供免费预览，非免费完整片源',
   language:'zh', homepage:'https://gbot.tw/', domains:['gbot.tw','www.pubu.com.tw'],
-  network:{mode:'auto'}, media:{mode:'web',scope:'session',origin:'https://gbot.tw'},
+  network:{mode:'auto'}, 
   defaultFeed:'latest', feeds:[{key:'latest',label:'最新 GV 作品'}],
   BASE:'https://gbot.tw/',
   safeUrl(value){
@@ -26,8 +26,8 @@ Park.register({
       const title=Park.html.text(a)||Park.html.text(a.querySelector('img')?.getAttribute('alt')||'');
       if(!title) continue;
       const img=a.querySelector('img');
-      const cover=img?this.safeUrl(img.getAttribute('data-src')||img.getAttribute('src')||''):'';
-      seen.add(href); out.push({id:href,title,url:href,cover:cover||undefined,coverAspect:16/9});
+      const cover=img?this.imageUrl(img.getAttribute('data-src')||img.getAttribute('src')||''):'';
+      seen.add(href); out.push({id:href,title,url:href,cover:cover||'',coverAspect:16/9});
     }
     return out;
   },
@@ -45,7 +45,7 @@ Park.register({
     const cover=this.safeUrl(doc.querySelector('meta[property="og:image"]')?.getAttribute('content')||'');
     const body=Park.html.text(doc.body);
     const price=(body.match(/售價\s*NT\$?\s*[\d,]+/)||[])[0]||'付费购买为主';
-    return {id:url,title,url,cover:cover||undefined,subtitle:price+'；部分页面可能有免费预览',chapters:null,singleChapterId:'_'};
+    return {id:url,title,url,cover:cover||'',subtitle:price+'；部分页面可能有免费预览',chapters:null,singleChapterId:'_'};
   },
   async webVideo(id){
     const d=await this.detail(id);
