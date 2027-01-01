@@ -69,7 +69,7 @@ Park.register({
     const title=Park.html.text(doc.querySelector('h1'));
     if(!title||!this.adultTitle(title)) throw Park.error('UNSUPPORTED','标题存在年龄或学生身份歧义，已跳过');
     const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
-    return {id:String(id),title,url,cover:this.imageUrl(image||'')||undefined,description:Park.html.text(doc.querySelector('.description,.video-description'))||'',singleChapterId:'_'};
+    return {id:String(id),title,url,cover:this.imageUrl(image||'')||'',description:Park.html.text(doc.querySelector('.description,.video-description'))||'',singleChapterId:'_'};
   },
   async webVideo(id){
     const d=await this.detail(id);
