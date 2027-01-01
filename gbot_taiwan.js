@@ -1,6 +1,6 @@
 /* G-BOT TAIWAN：GV 成人作品目录导航；商品/预览网页回原站，不解析付费媒体。 */
 Park.register({
-  key:'gbot_taiwan', name:'G-BOT TAIWAN GV目录', version: '0.1.5', minAppVersion:'0.13.6',
+  key:'gbot_taiwan', name:'G-BOT TAIWAN GV目录', version: '0.1.6', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#B94B54',
   description:'日本/台湾 GV 成人作品目录；商品以付费购买为主，部分页面提供免费预览，非免费完整片源',
   language:'zh', homepage:'https://gbot.tw/', domains:['gbot.tw','www.pubu.com.tw'], imageHeaders: {Referer: 'https://gbot.tw/'},
