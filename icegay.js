@@ -1,9 +1,9 @@
 Park.register({
-  key: 'icegay', name: 'IceGay', version: '0.1.0', minAppVersion: '0.13.6',
+  key: 'icegay', name: 'IceGay', version: '0.1.2', minAppVersion: '0.13.6',
   type: 'video', category: 'adult', color: '#36A7D6',
   description: '男性向公开视频目录；网页播放，按原站访问权限提供内容',
   homepage: 'https://www.icegay.tv', domains: ['icegay.tv'], language: 'en',
-  network: {mode: 'auto'}, media: {mode: 'web', scope: 'session', origin: 'https://www.icegay.tv'},
+  network: {mode: 'auto'}, 
   defaultFeed: 'newest',
   feeds: [{key:'popular',label:'热门'},{key:'newest',label:'最新'},{key:'toprated',label:'评分最高'}],
   searchHint: '搜索 IceGay 视频',
@@ -11,6 +11,12 @@ Park.register({
   safeUrl(value) {
     const u=Park.url.parse(value,this.BASE);
     return u&&Park.url.site(this,u)?u.href:'';
+  },
+  imageUrl(value) {
+    let u;
+    try { u = new URL(String(value || ''), this.BASE); } catch (_) { return ''; }
+    if (u.protocol !== 'https:') return '';
+    return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '';
   },
   async page(url) {
     const r=await this.http.get(url,{timeout:30000});
@@ -29,9 +35,9 @@ Park.register({
       for(let i=0;i<4&&node.parentElement;i++) node=node.parentElement;
       const img=node.querySelector('img');
       const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
-      const cover=this.safeUrl(raw||'');
+      const cover=this.imageUrl(raw||'');
       seen.add(m[1]);
-      out.push({id:m[1],title,cover:cover||undefined,coverAspect:16/9});
+      out.push({id:m[1],title,cover:cover||'',coverAspect:16/9});
     }
     return out;
   },
