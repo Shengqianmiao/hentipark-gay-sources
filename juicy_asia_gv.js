@@ -1,9 +1,9 @@
 /* JUICY ASIA GV：官方男同成人影音目录；网页播放/预告以原站为准。 */
 Park.register({
-  key:'juicy_asia_gv', name:'JUICY ASIA GV', version:'0.1.2', minAppVersion:'0.13.6',
+  key:'juicy_asia_gv', name:'JUICY ASIA GV', version:'0.1.3', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#D84B75',
   description:'台湾华语男同成人影音平台；官方说明作品收费，官网可见预告/片段，完整影片可能付费',
-  language:'zh', homepage:'https://juicycc.com/', domains:['juicycc.com','cdn.juicycc.com'],
+  language:'zh', homepage:'https://juicycc.com/', domains:['juicycc.com','cdn.juicycc.com'], imageHeaders: {Referer: 'https://juicycc.com/'},
   network:{mode:'auto'}, 
   defaultFeed:'latest', feeds:[{key:'latest',label:'最新上片'}],
   BASE:'https://juicycc.com/',
@@ -34,7 +34,7 @@ Park.register({
       const title=Park.html.text(a)||Park.html.text(a.querySelector('img')?.getAttribute('alt')||'');
       if(!title||/about|privacy|terms|faq|login|register|more/i.test(title)) continue;
       const img=a.querySelector('img');
-      const cover=img?this.imageUrl(img.getAttribute('data-src')||img.getAttribute('src')||''):'';
+      const cover=img?this.imageUrl(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('data-lazy-src')||img.getAttribute('src')||''):'';
       seen.add(href); out.push({id:href,title,url:href,cover:cover||'',coverAspect:16/9});
     }
     return out;
