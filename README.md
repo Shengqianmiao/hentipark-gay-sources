@@ -79,3 +79,11 @@ https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index
 ## 新发现的候选网站（待验证）
 
 本次搜索发现的 Gay Male Tube、GayFuckPorn、GayBoysTube 和 XNXX（Gay 分类）已统一登记在 [候选网站目录](./CANDIDATE_SITES.md)。这些站点目前**没有被冒充成可用规则**：其中两个存在聚合跳转/年龄含糊内容问题，另两个尚未完成当前页面结构和播放流程验证。通过验证后再加入 `index.json`。
+
+
+## 新增规则：GayFuckPorn 与 XNXX Gay
+
+- **GayFuckPorn**（`gayfuckporn.js`）：已按原站热门/最新列表与 `/<slug>/<id>.html` 详情结构实现列表、搜索、详情和原站网页播放；标题中明显含年龄或学生身份歧义词的条目会被跳过。
+- **XNXX Gay**（`xnxx_gay.js`）：按 XNXX 视频路径与 `.mozaique` 卡片结构实现 Gay 分类、搜索、详情和原站网页播放；分类页和分页仍需在 HentaiPark 客户端实测。
+- 两个源已登记在 `index.json`。原站网页播放，不提取付费媒体直链；标题过滤不能替代对演员年龄的判断，也不保证所有影片免费完整播放。
+- Gay Male Tube 与 GayBoysTube 暂未发布规则：前者的条目会跳转到不统一的第三方站点，后者目前重定向到 GayPornTube，但目标页结构无法读取。详细原因见 [候选网站与规则状态](./CANDIDATE_SITES.md)。
