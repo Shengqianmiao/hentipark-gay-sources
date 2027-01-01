@@ -351,6 +351,26 @@
       "category": "shortvideo",
       "file": "gagaoolala_zh.js",
       "description": "GagaOOLala 华语官方频道的男同/BL 影集、短剧与公开片段；官方频道公开RSS，原站网页播放"
+    },
+    {
+      "key": "mandee_bl",
+      "name": "Mandee Channel 泰国BL短剧",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "shortvideo",
+      "file": "mandee_bl.js",
+      "description": "泰国 Mandee/DoMunDi 官方 BL 系列与公开剧集；官方RSS公开内容"
+    },
+    {
+      "key": "memindy_bl",
+      "name": "MeMindY 泰国BL短剧",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "shortvideo",
+      "file": "memindy_bl.js",
+      "description": "泰国 MeMindY 官方男男 BL 系列与公开剧集；官方RSS公开内容"
     }
   ]
 }
