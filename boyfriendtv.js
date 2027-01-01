@@ -10,6 +10,12 @@ Park.register({
     const u=Park.url.parse(value,this.BASE);
     return u && Park.url.site(this,u) ? u.href : '';
   },
+  imageUrl(value) {
+    let u;
+    try { u = new URL(String(value || ''), this.BASE); } catch (_) { return ''; }
+    if (u.protocol !== 'https:') return '';
+    return Park.url.parse(u.href, this.BASE, [u.hostname])?.href || '';
+  },
   async load(url){
     const r=await this.http.get(url,{timeout:30000});
     if(!r.ok) throw Park.error('HTTP','BoyFriendTV 页面请求失败',{status:r.status});
