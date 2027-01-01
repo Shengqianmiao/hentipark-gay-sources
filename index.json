@@ -1,5 +1,5 @@
 {
-  "name": "HentaiPark 视频源集合（综合站为主，非Gay专站）",
+  "name": "HentaiPark Gay / 男性向视频与直播源",
   "apiVersion": 2,
   "sources": [
     {
@@ -211,6 +211,16 @@
       "category": "adult",
       "file": "hit-rehyzsazd.js",
       "description": "临时通用网页适配；站点结构未经核实，搜索未启用"
+    },
+    {
+      "key": "cam4_men",
+      "name": "CAM4 男性直播",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "live",
+      "file": "cam4_men.js",
+      "description": "男性主播公开直播列表；非Gay专属，房间内互动可能收费"
     }
   ]
 }
