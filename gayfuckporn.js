@@ -1,0 +1,72 @@
+Park.register({
+  key:'gayfuckporn',name:'GayFuckPorn',version:'0.1.0',minAppVersion:'0.13.6',
+  type:'video',category:'adult',color:'#A94B74',
+  description:'GayFuckPorn 男同公开视频目录；跳过标题含年龄/学生身份风险词条，原站网页播放',
+  homepage:'https://www.gayfuckporn.com',domains:['gayfuckporn.com','www.gayfuckporn.com'],
+  network:{mode:'auto'},media:{mode:'web',origin:'https://www.gayfuckporn.com'},
+  defaultFeed:'popular',feeds:[{key:'popular',label:'热门'},{key:'newest',label:'最新'}],
+  BASE:'https://www.gayfuckporn.com',
+  safeUrl(value){
+    const u=Park.url.parse(value,this.BASE);
+    return u && Park.url.site(this,u) ? u.href : '';
+  },
+  adultTitle(title){
+    return !/(^|[^a-z])(teen|young|boy|boys|school|schoolboy|student|college|frat|son|step.?son|barely.?legal|underage)([^a-z]|$)/i.test(String(title||''));
+  },
+  async load(url){
+    const r=await this.http.get(url,{timeout:30000});
+    if(!r.ok) throw Park.error('HTTP','GayFuckPorn 页面请求失败',{status:r.status});
+    return Park.html.parse(r.body);
+  },
+  cards(doc){
+    const out=[],seen=new Set();
+    for(const a of doc.querySelectorAll('a[href$=".html"],a[href*=".html?"]')){
+      const href=this.safeUrl(a.getAttribute('href')||'');
+      if(!href) continue;
+      const path=new URL(href).pathname;
+      const m=/^\/([A-Za-z0-9_-]+)\/(\d+)\.html$/.exec(path);
+      if(!m||seen.has(m[2])) continue;
+      let node=a;
+      for(let i=0;i<5&&node.parentElement;i++) node=node.parentElement;
+      const title=Park.html.text(a)||Park.html.text(node.querySelector('h2,h3,.title'));
+      if(!title||!this.adultTitle(title)) continue;
+      const img=node.querySelector('img');
+      const raw=img&&(img.getAttribute('data-src')||img.getAttribute('data-original')||img.getAttribute('src'));
+      const cover=this.safeUrl(raw||'');
+      seen.add(m[2]);
+      out.push({id:m[1]+'/'+m[2],title,url:href,cover:cover||undefined,coverAspect:16/9});
+    }
+    return out;
+  },
+  async feed(key,{page=1,cursor=null}={}){
+    const routes={popular:'/popular',newest:'/newest'};
+    if(!routes[key]) throw Park.error('CONFIG','未知栏目');
+    const n=Math.max(1,Math.floor(Number(page)||1));
+    const url=cursor||this.BASE+routes[key]+(n>1?'?page='+n:'');
+    const doc=await this.load(url);
+    const items=this.cards(doc);
+    const next=doc.querySelector('a[rel="next"],a.next,.pagination a.next');
+    const nextUrl=next?this.safeUrl(next.getAttribute('href')||''):'';
+    return {items,page:n,hasNext:!!nextUrl,cursor:nextUrl||undefined};
+  },
+  async search({keyword,page=1}){
+    const q=String(keyword||'').trim();
+    if(!q) return {items:[],page:1,hasNext:false};
+    const doc=await this.load(this.BASE+'/search/'+encodeURIComponent(q)+'/');
+    return {items:this.cards(doc),page,hasNext:false};
+  },
+  async detail(id){
+    const m=/^([A-Za-z0-9_-]{1,180})\/(\d{1,20})$/.exec(String(id||''));
+    if(!m) throw Park.error('NOT_FOUND','视频编号无效');
+    const url=this.BASE+'/'+m[1]+'/'+m[2]+'.html';
+    const doc=await this.load(url);
+    const title=Park.html.text(doc.querySelector('h1'));
+    if(!title||!this.adultTitle(title)) throw Park.error('UNSUPPORTED','标题存在年龄或学生身份歧义，已跳过');
+    const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
+    return {id:String(id),title,url,cover:this.safeUrl(image||'')||undefined,description:Park.html.text(doc.querySelector('.description,.video-description'))||'',singleChapterId:'_'};
+  },
+  async webVideo(id){
+    const d=await this.detail(id);
+    return {url:d.url,navigationDomains:['gayfuckporn.com'],frameDomains:['gayfuckporn.com']};
+  }
+});
