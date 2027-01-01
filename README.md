@@ -1,49 +1,43 @@
-# HentaiPark Gay / 男同视频源合集
+# HentaiPark 独立站点视频源合集
 
-这是一个面向成年用户的 HentaiPark 第三方视频源仓库。目标是优先收录真实男同 / Gay 内容；综合成人站、普通短视频和官方 BL 频道会单独标明，不把“男性主播”或普通男性内容冒充 Gay 专属。
+本仓库按 HentaiPark 官方站点插件接口维护。**每个网站 / 官方频道对应一个独立 JS 规则文件、一个独立索引条目**；不把多个网站塞进同一条规则，也不把多个创作者频道合并成一个源。用户可直接添加本仓库订阅索引，或按需添加单个 JS 文件。
 
-## 订阅地址
+## 一键添加仓库
 
 ```
 https://raw.githubusercontent.com/Shengqianmiao/hentipark-gay-sources/main/index.json
 ```
 
-## 本次复查结果（2027-01-02）
+## 单条规则文件
 
-- 活动索引：35 条规则源。
-- 从活动索引移除 CAM4 男性主播、SOOP 男性主播：原站筛选依据是男性性别/男性主播标签，不能证明主播是同性恋，也不能满足 Gay 直播分类要求。旧 JS 文件保留在仓库作为未发布文件，不会再被订阅安装。
-- 将 7 个官方 BL 短剧规则从 `shortvideo` 改为 `recording`：它们是连续剧/短剧的录播目录，不应进入 HentaiPark 的竖屏短视频流。
-- 7 个 BL 规则版本升至 `0.1.1`，索引同步更新。
-- 索引 JSON 可解析；活动源 key 无重复；35 个索引 JS 文件均逐个回读，均有注册、目录、详情和播放处理函数。此项为静态检查，不等于原站实时可访问或客户端实机播放。
+仓库根目录每个 `.js` 文件均对应一个站点源。可在 GitHub 文件页查看单条规则；每个文件都有自己的 `Park.register({ key, name, type, category, ... })`，每个索引条目的 `file` 只指向一个 JS 文件。
 
-## 内容分组
+- 每个站点独立：Pornhub、XVideos、xHamster、SpankBang、Eporner、Thumbzilla、Rule34Video、Iwara、RedGifs、91视频、iXXX、TubeSafari、肉视频、Tik.porn、Fyptt 等各自单独成源。
+- 男同视频站独立：GayForIt、IceGay、JustTheGays、GayForFans、BoyFriendTV、Gayerdar、JUICY ASIA、G-BOT Taiwan、GayFuckPorn、XNXX Gay、Erodrama 等各自单独成源。
+- BL / 同志频道独立：STRONGBERRY、Oxin Films、Dear Straight People、GagaOOLala 国际频道、GagaOOLala 华语频道、Mandee、MeMindY、小蓝视频、同志夫夫 Gay 日常、Beitong 北同、小銘小玄夫夫日常，各自单独成源。三个华语创作者频道现已拆成三个 JS 文件，不再共用一个频道聚合规则。
+- 直播：当前没有符合 Gay 专属筛选要求的已验证直播源。CAM4 / SOOP 旧规则只识别男性主播，不代表 Gay，已从索引和仓库移除。
 
-### 男同 / Gay 视频目录
+## 按客户端官方分类
 
-`gayforit`、`icegay`、`justthegays`、`gayforfans`、`boyfriendtv`、`gayerdar`、`juicy_asia_gv`、`gbot_taiwan`、`gayfuckporn`、`xnxx_gay`。
+规则使用 HentaiPark 官方支持的 `type` 与 `category`，不是自创分类：
 
-其中部分站点混有免费预览、会员或付费作品；目录可见不代表整部作品免费。大部分采用原站网页播放，不伪造媒体直链，也不绕过登录、付费、地区或年龄验证。
+- `type: video`, `category: adult`：综合成人视频 / 男同视频目录。
+- `type: video`, `category: recording`：剧集、网剧、频道录播与点播内容。
+- `type: video`, `category: shortvideo`：适合竖屏连续播放的短视频源。
+- `type: video`, `category: anime`：动画 / 同人动画视频。
+- `type: video`, `category: live`：直播；只有真实直播规则才可使用。
+- 不把普通男性主播归类为 Gay，也不把混合长视频 / 纪录片频道冒充纯短视频。
 
-### 男同 / BL 短剧与录播目录
+## 播放能力标注
 
-`strongberry_bl`、`oxin_bl`、`dearstraight_bl`、`gagaoolala_bl`、`gagaoolala_zh`、`mandee_bl`、`memindy_bl`、`erodrama_gay18`。
+规则必须按原站真实能力实现目录、详情与播放。支持原生媒体的规则使用客户端支持的媒体方法；只支持原站网页播放器的规则使用 `webVideo`，不伪装成原生 MP4/HLS，不提供虚假的下载能力。YouTube 频道源读取官方公开 Atom RSS，使用 YouTube 网页播放器；RSS 仅包含近期公开上传，不能代表历史全量目录，且受地区、账号和 WebView 限制。
 
-前 7 个规则读取官方 YouTube 频道公开 RSS，显示近期公开上传，播放使用 YouTube 网页播放器；不是完整历史片库，会员专属内容不会出现在公开 RSS。Erodrama 读取官方 Gay 短剧目录并使用原站网页播放。
+付费、会员、年龄确认、地区限制均由原站处理。本仓库不绕过访问限制，不托管第三方视频。
 
-### 其他成人视频 / 动画 / 短视频源
+## 审核状态与边界
 
-包括 Pornhub、XVideos、xHamster、SpankBang、Eporner、Thumbzilla、91视频、iXXX、TubeSafari、肉视频、Rule34Video、Iwara、RedGifs、Tik.porn、Fyptt，以及小蓝视频公开频道和华语同志创作者公开频道。综合平台不是 Gay-only，需使用站内 Gay / 男同分类或关键词，搜索结果不保证全部符合主题。
-
-## 直播源说明
-
-当前活动索引**不发布 Gay 直播源**。CAM4 与 SOOP 的旧规则仅能筛选男性主播或男性直播标签，不能识别主播性取向，因此已从活动索引移除。不会再用“男性主播”标签冒充“Gay 主播”。
-
-## 播放与验证边界
-
-本次是仓库源码和索引修复，不是对用户手机的远程实机测试。尤其是 YouTube 网页播放器：HentaiPark 官方接口说明，只有实现 `webVideo` 的源会打开应用内网页，Android 需要较新的 Android System WebView；这类源不提供原生媒体下载，也不保证所有设备均能播放。若短剧源仍打不开，需要结合客户端的具体错误提示判断是 WebView、YouTube 地区/账号限制，还是原站内容问题。
-
-建议在 HentaiPark 更新仓库后，逐个测试：目录是否有条目、详情是否能打开、播放是否能持续、下一页是否有效。遇到失败时记录源名称和错误截图，不把“网页能打开”算作“视频可播放”。
+本仓库做过源码结构与索引静态检查：索引中的每条规则有独立文件，文件各自注册唯一 key，类型 / 分类采用客户端允许值。静态检查不等于对每个网站进行实时在线探测，也不等于在用户手机上实机播放通过。遇到空目录、详情失败或播放器无法启动时，应记录具体源名称和客户端错误，以便定位是原站、网络、登录限制、解析器还是 WebView 问题。
 
 ## 上游与许可证
 
-插件接口遵循 [HentaiPark 官方站点插件 API](https://github.com/twobirdsfly/Hentai-Park/blob/main/docs/SOURCE_API.md)。上游许可证为 AGPL-3.0，详见 [LICENSE](./LICENSE)。本仓库不托管第三方视频内容。仅限成年人使用，请遵守所在地法律并只访问由成年人自愿制作、合法发布的内容。
+插件接口遵循 [HentaiPark 官方 SOURCE_API](https://github.com/twobirdsfly/Hentai-Park/blob/main/docs/SOURCE_API.md)。上游许可证为 AGPL-3.0，详见 [LICENSE](./LICENSE)。仅限成年人使用；请遵守所在地法律，只访问由成年人自愿制作并合法发布的内容。
