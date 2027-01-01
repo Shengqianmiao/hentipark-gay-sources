@@ -1,6 +1,6 @@
 /* Gayerdar：男同成人短剧/视频目录；按原站标注 Free/Coin/VIP/SVIP，网页播放。 */
 Park.register({
-  key:'gayerdar', name:'Gayerdar 男同成人视频', version:'0.1.0', minAppVersion:'0.13.6',
+  key:'gayerdar', name:'Gayerdar 男同成人视频', version:'0.1.1', minAppVersion:'0.13.6',
   type:'video', category:'adult', color:'#8C4CCB',
   description:'18+ 男同性恋成人视频与短剧目录；部分单集免费，其余 Coin/VIP/SVIP 付费，播放回原站',
   language:'zh', homepage:'https://gayerdar.com/en-US', domains:['gayerdar.com','shorts.gayerdar.com'],
