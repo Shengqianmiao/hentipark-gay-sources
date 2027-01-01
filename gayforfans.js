@@ -1,10 +1,11 @@
 Park.register({
-  key:'gayforfans',name:'GayForFans',version:'0.1.0',minAppVersion:'0.13.6',
+  key:'gayforfans',name:'GayForFans',version:'0.1.1',minAppVersion:'0.13.6',
   type:'video',category:'adult',color:'#C84C82',
   description:'男性向公开视频目录；列表为免费公开影片，原站网页播放',
   homepage:'https://gayforfans.com',domains:['gayforfans.com','cdn.gff.network'],
   network:{mode:'auto'},media:{mode:'web',origin:'https://gayforfans.com'},
   defaultFeed:'latest',
+  searchHint:'可搜 gay men、cute twink、pretty bottom、handsome hunk、Asian gay、adult uniform roleplay；只选明确成年演员内容',
   feeds:[
     {key:'latest',label:'最新'},
     {key:'popular',label:'热门'},
