@@ -301,6 +301,56 @@
       "category": "adult",
       "file": "xnxx_gay.js",
       "description": "XNXX Gay 分类目录；过滤标题中明显年龄/学生身份歧义词，原站网页播放"
+    },
+    {
+      "key": "strongberry_bl",
+      "name": "STRONGBERRY 韩国BL短剧",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "shortvideo",
+      "file": "strongberry_bl.js",
+      "description": "韩国 STRONGBERRY 官方 BL 网剧、短剧与公开剧集片段；官方频道公开RSS，原站网页播放"
+    },
+    {
+      "key": "oxin_bl",
+      "name": "Oxin Films 菲律宾BL短剧",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "shortvideo",
+      "file": "oxin_bl.js",
+      "description": "菲律宾 Oxin Films 官方 BL 系列、迷你剧与公开剧集；官方频道公开RSS，原站网页播放"
+    },
+    {
+      "key": "dearstraight_bl",
+      "name": "Dear Straight People 男同短剧",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "shortvideo",
+      "file": "dearstraight_bl.js",
+      "description": "新加坡 Dear Straight People 官方 Gay/BL 网剧与短片；官方频道公开RSS，原站网页播放"
+    },
+    {
+      "key": "gagaoolala_bl",
+      "name": "GagaOOLala BL短剧（国际频道）",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "shortvideo",
+      "file": "gagaoolala_bl.js",
+      "description": "GagaOOLala 官方 LGBTQ/BL 影集、微短剧与公开片段；官方频道公开RSS，原站网页播放"
+    },
+    {
+      "key": "gagaoolala_zh",
+      "name": "GagaOOLala BL短剧（华语频道）",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "shortvideo",
+      "file": "gagaoolala_zh.js",
+      "description": "GagaOOLala 华语官方频道的男同/BL 影集、短剧与公开片段；官方频道公开RSS，原站网页播放"
     }
   ]
 }
