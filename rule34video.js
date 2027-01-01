@@ -9,7 +9,7 @@ Park.register({
     "ru": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "Фанатская анимация и ролики с игровыми персонажами: рейтинг, поиск и MP4 разного качества"},
     "ar": {"同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4": "رسوم المعجبين ومقاطع شخصيات الألعاب مع التقييم والبحث وجودات MP4 متعددة"},
   },
-  key: 'rule34video', name: 'Rule34Video', version: '0.0.15', minAppVersion: '0.13.6', type: 'video', category: 'anime',
+  key: 'rule34video', name: 'Rule34Video', version: '0.0.16', minAppVersion: '0.13.6', type: 'video', category: 'anime',
   language: 'en', color: '#88AA44', homepage: 'https://rule34video.com',
   description: '同人动画与游戏角色短片，支持评分榜、搜索和多清晰度 MP4',
   domains: ['rule34video.com'], network: {mode: 'native', vpnHint: true},
@@ -64,7 +64,7 @@ Park.register({
     const items = [], seen = new Set();
     for (const a of doc.querySelectorAll('a.th[href]')) {
       const u = this.siteUrl(a.getAttribute('href')), m = u && /^\/video\/(\d{1,12}\/[a-z0-9-]{1,240})\/$/.exec(u.pathname);
-      const img = a.querySelector('img'), cover = this.publicUrl(img?.getAttribute('data-rd-src') || img?.getAttribute('data-src') || img?.getAttribute('src'));
+      const img = a.querySelector('img'), cover = this.publicUrl(img?.getAttribute('data-rd-src') || img?.getAttribute('data-src') || img?.getAttribute('data-original') || img?.getAttribute('data-lazy-src') || img?.getAttribute('src'));
       const title = Park.html.text(a.querySelector('.thumb_title')) || a.getAttribute('title');
       if (!m || !title || seen.has(m[1])) continue;
       seen.add(m[1]); items.push({id: m[1], title, cover: cover?.href || '', coverAspect: 16/9, duration: Park.html.text(a.querySelector('.time')), url: u.href});
