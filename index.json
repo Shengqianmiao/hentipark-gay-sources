@@ -231,6 +231,16 @@
       "category": "live",
       "file": "soop_men.js",
       "description": "按原站男性主播标签筛选公开直播；仅公开免费房间，直播播放待实测"
+    },
+    {
+      "key": "xiaolan_gay_shorts",
+      "name": "小蓝视频（YouTube公开短片）",
+      "version": "0.1.0",
+      "minAppVersion": "0.13.6",
+      "type": "video",
+      "category": "shortvideo",
+      "file": "xiaolan_gay_shorts.js",
+      "description": "小蓝视频公开频道短片与BL/同志主题内容；公开视频免费，广告及地区限制以原站为准"
     }
   ]
 }
