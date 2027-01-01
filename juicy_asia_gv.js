@@ -31,7 +31,7 @@ Park.register({
       const href=this.safeUrl(a.getAttribute('href')||'');
       if(!href||seen.has(href)) continue;
       const path=Park.url.parse(href,this.BASE)?.pathname||'';
-      if(!/(?:^|\\/)(?:video|videos|watch|movie|movies|film|films)(?:\\/|$)/i.test(path)) continue;
+      if(!/(?:^|\/)(?:video|videos|watch|movie|movies|film|films)(?:\/|$)/i.test(path)) continue;
       const img=a.querySelector('img');
       if(!img) continue;
       const title=(Park.html.text(a)||img.getAttribute('alt')||img.getAttribute('title')||'').trim();
