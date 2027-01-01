@@ -1,9 +1,9 @@
 Park.register({
-  key:'xnxx_gay',name:'XNXX Gay',version:'0.1.0',minAppVersion:'0.13.6',
+  key:'xnxx_gay',name:'XNXX Gay',version:'0.1.2',minAppVersion:'0.13.6',
   type:'video',category:'adult',color:'#E0A12E',
   description:'XNXX Gay 分类免费视频目录；跳过标题含年龄/学生身份风险词条，原站网页播放',
   homepage:'https://www.xnxx.com/gay',domains:['xnxx.com','www.xnxx.com','xnxx-cdn.com'],
-  network:{mode:'auto'},media:{mode:'web',origin:'https://www.xnxx.com'},
+  network:{mode:'auto'},
   defaultFeed:'latest',feeds:[{key:'latest',label:'最新'},{key:'popular',label:'热门'}],
   BASE:'https://www.xnxx.com',
   safeUrl(value){
@@ -69,7 +69,7 @@ Park.register({
     const title=Park.html.text(doc.querySelector('h1'))||Park.html.text(doc.querySelector('meta[property="og:title"]')?.getAttribute('content'));
     if(!title||!this.adultTitle(title)) throw Park.error('UNSUPPORTED','标题存在年龄或学生身份歧义，已跳过');
     const image=doc.querySelector('meta[property="og:image"]')?.getAttribute('content');
-    return {id:String(id),title,url,cover:this.safeUrl(image||'')||undefined,description:Park.html.text(doc.querySelector('.video-description'))||'',singleChapterId:'_'};
+    return {id:String(id),title,url,cover:this.imageUrl(image||'')||'',description:Park.html.text(doc.querySelector('.video-description'))||'',singleChapterId:'_'};
   },
   async webVideo(id){
     const d=await this.detail(id);
